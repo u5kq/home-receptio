@@ -256,6 +256,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .record-detail-overlay{background:#080b10a8;backdrop-filter:blur(8px)}
 .record-detail-card{border:1px solid var(--line)}
 .form-actions .btn{min-height:43px}
+body.dark .control,body.dark .small-btn,body.dark .nav button{background:var(--field-bg);color:var(--ink);border-color:var(--line)}
+body.dark .nav button.active{background:var(--accent);color:var(--accent-contrast);border-color:var(--accent)}
+body.dark .btn{background:var(--paper);color:var(--ink);border-color:var(--line)}
+body.dark .btn.primary,body.dark .control-launch.primary{background:var(--accent);color:var(--accent-contrast);border-color:var(--accent)}
+body.dark .btn.primary:hover,body.dark .control-launch.primary:hover{background:var(--accent-hover);color:var(--accent-contrast);border-color:var(--accent-hover)}
+body.dark .stat,body.dark th{background:var(--soft);border-color:var(--line);color:var(--ink)}
+body.dark .pill.done,body.dark .state-symbol{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
 @media(max-width:680px){.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.palette-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.page.active{animation:none!important}}
 </style></head>
