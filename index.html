@@ -125,6 +125,32 @@ body.dark .nav{background:#171717ed}
  .nav button{white-space:nowrap;flex:0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){.page-enter{animation:none}.welcome-choice,.kiosk-step{transition:none}}
+</style><style>
+/* Admin control-center: actionable overview and responsive record management */
+.admin-insights{margin:18px 0 22px;padding:22px!important}
+.insights-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.insights-head h3{margin:5px 0;font-size:21px;letter-spacing:-.035em}
+.insights-head p{margin:0;color:var(--muted);font-size:12px}
+.insights-updated{font-size:10px;color:var(--muted);white-space:nowrap;padding:7px 10px;border:1px solid var(--line);border-radius:999px}
+.insights-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.insight-tile{min-width:0;min-height:124px;text-align:left;padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--surface,transparent);color:var(--text);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:7px;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.insight-tile:hover{transform:translateY(-2px);border-color:var(--muted);box-shadow:0 8px 22px #0000000b}
+.insight-tile:focus-visible{outline:3px solid #8da8ff;outline-offset:3px}
+.insight-tile>span{font-size:11px;color:var(--muted);font-weight:700}
+.insight-tile>strong{font-size:34px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.insight-tile>small{font-size:10px;color:var(--muted)}
+.insight-static{cursor:default}.insight-static:hover{transform:none;box-shadow:none}
+.weekly-bars{width:100%;height:62px;display:flex;align-items:flex-end;gap:7px;padding-top:8px}
+.weekly-bar{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.weekly-bar i{display:block;width:100%;max-width:24px;min-height:3px;border-radius:4px 4px 2px 2px;background:var(--ink,#222)}
+.weekly-bar small{font-size:8px;color:var(--muted)}
+.admin-top{gap:16px;flex-wrap:wrap}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.toolbar{align-items:center}
+.table-wrap{overscroll-behavior-x:contain}
+@media(max-width:820px){.insights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.admin-insights{padding:15px!important}.insights-head{display:block}.insights-updated{display:inline-block;margin-top:10px}.insight-tile{min-height:110px;padding:13px}.insight-tile>strong{font-size:30px}.admin-actions{width:100%}.admin-actions .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){.insight-tile{transition:none}}
 </style></head>
 <body>
 <main class="app">
@@ -171,6 +197,15 @@ body.dark .nav{background:#171717ed}
 <section class="page" id="adminPage">
  <div class="admin-top"><div><div class="eyebrow">ADMIN / CONTROL CENTER</div><h2>受付管理</h2><div class="page-head" style="margin:0"><p>受付状況と来訪記録を管理します。</p></div></div><div class="admin-actions"><button class="btn" id="printBtn">印刷</button><button class="btn" id="csvBtn">CSV書き出し</button><button class="btn" id="backupBtn">バックアップ</button><button class="btn" id="logoutBtn">ログアウト</button></div></div>
  <div class="stats"><div class="stat"><small>本日の受付</small><strong id="todayStat">0</strong></div><div class="stat"><small>今月の受付</small><strong id="monthStat">0</strong></div><div class="stat"><small>累計受付</small><strong id="totalStat">0</strong></div><div class="stat"><small>未対応</small><strong id="pendingStat">0</strong></div></div>
+ <section class="admin-insights panel" aria-labelledby="insightsTitle">
+  <div class="insights-head"><div><div class="eyebrow">LIVE OVERVIEW</div><h3 id="insightsTitle">受付状況サマリー</h3><p>この端末に保存された受付記録を集計しています。</p></div><span id="adminUpdatedAt" class="insights-updated">更新待機中</span></div>
+  <div class="insights-grid">
+   <button type="button" class="insight-tile" data-insight-filter="today"><span>本日の受付</span><strong id="insightToday">0</strong><small>今日の記録を表示 →</small></button>
+   <button type="button" class="insight-tile" data-insight-filter="pending"><span>未対応</span><strong id="insightPending">0</strong><small>未対応だけ表示 →</small></button>
+   <button type="button" class="insight-tile" data-insight-filter="done"><span>対応済み</span><strong id="insightDone">0</strong><small>対応済みだけ表示 →</small></button>
+   <div class="insight-tile insight-static"><span>直近7日間</span><div id="weeklyBars" class="weekly-bars" aria-label="直近7日間の受付件数"></div></div>
+  </div>
+ </section>
  <div class="panel"><h3 class="panel-title">来訪記録</h3><p class="panel-desc">検索・絞り込み・対応状況の更新ができます。</p>
   <div class="toolbar"><input class="control search" id="searchInput" placeholder="名前・用件・連絡事項を検索"><input class="control" id="dateInput" type="date" aria-label="日付で絞り込み"><select class="control" id="statusInput"><option value="">すべての状況</option><option value="未対応">未対応</option><option value="対応済み">対応済み</option></select><select class="control" id="sortInput"><option value="new">新しい順</option><option value="old">古い順</option><option value="name">名前順</option></select></div>
   <div class="table-wrap"><table><thead><tr><th>受付日時</th><th>受付番号</th><th>お名前</th><th>ご用件</th><th>連絡事項</th><th>状況</th><th>操作</th></tr></thead><tbody id="recordRows"></tbody></table><div class="empty hidden" id="emptyRecords">該当する受付記録はありません。</div></div>
@@ -252,16 +287,29 @@ $('loginBack').onclick=()=>page('visitorPage');
 $('loginForm').addEventListener('submit',e=>{e.preventDefault();const value=$('adminPassword').value,saved=localStorage.getItem(PASS_KEY);if(!saved){if(value.length<8){alert('パスワードは8文字以上にしてください。');return}localStorage.setItem(PASS_KEY,hashPassword(value));alert('この端末に管理者パスワードを設定しました。')}else if(hashPassword(value)!==saved){alert('パスワードが一致しません。');return}loggedIn=true;$('adminPassword').value='';renderRecords();page('adminPage')});
 $('revealPassword').onclick=()=>{const field=$('adminPassword'),visible=field.type==='password';field.type=visible?'text':'password';$('revealPassword').textContent=visible?'隠す':'表示'};
 function renderRecords(){const all=readData(),now=new Date(),today=now.toLocaleDateString('sv-SE'),month=today.slice(0,7);$('todayStat').textContent=all.filter(r=>new Date(r.at).toLocaleDateString('sv-SE')===today).length;$('monthStat').textContent=all.filter(r=>new Date(r.at).toLocaleDateString('sv-SE').startsWith(month)).length;$('totalStat').textContent=all.length;$('pendingStat').textContent=all.filter(r=>r.status!=='対応済み').length;
+const doneCount=all.filter(r=>r.status==='対応済み').length,pendingCount=all.length-doneCount;
+$('insightToday').textContent=all.filter(r=>new Date(r.at).toLocaleDateString('sv-SE')===today).length;
+$('insightPending').textContent=pendingCount;$('insightDone').textContent=doneCount;
+$('adminUpdatedAt').textContent='最終更新 '+now.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+const days=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(now.getDate()-(6-i));const key=d.toLocaleDateString('sv-SE');return{key,label:['日','月','火','水','木','金','土'][d.getDay()],count:all.filter(r=>new Date(r.at).toLocaleDateString('sv-SE')===key).length}});
+const peak=Math.max(1,...days.map(d=>d.count));
+$('weeklyBars').innerHTML=days.map(d=>'<div class="weekly-bar" title="'+d.key+'：'+d.count+'件"><i style="height:'+Math.max(5,Math.round(d.count/peak*100))+'%"></i><small>'+d.label+'</small></div>').join('');
 const q=$('searchInput').value.trim().toLowerCase(),date=$('dateInput').value,status=$('statusInput').value,sort=$('sortInput').value;
-visibleRecords=all.filter(r=>(!q||(r.name+' '+r.purpose+' '+(r.memo||'')).toLowerCase().includes(q))&&(!date||new Date(r.at).toLocaleDateString('sv-SE')===date)&&(!status||r.status===status));
+visibleRecords=all.filter(r=>(!q||(r.name+' '+r.purpose+' '+(r.memo||'')+' '+(r.ticketNo||'')+' '+(r.status||'')).toLowerCase().includes(q))&&(!date||new Date(r.at).toLocaleDateString('sv-SE')===date)&&(!status||r.status===status));
 visibleRecords.sort((a,b)=>sort==='old'?new Date(a.at)-new Date(b.at):sort==='name'?a.name.localeCompare(b.name,'ja'):new Date(b.at)-new Date(a.at));
 $('recordRows').innerHTML=visibleRecords.map(r=>'<tr><td>'+escapeHTML(new Date(r.at).toLocaleString('ja-JP'))+'</td><td>'+escapeHTML(r.ticketNo||'—')+'</td><td><strong>'+escapeHTML(r.name)+'</strong></td><td>'+escapeHTML(r.purpose)+'</td><td>'+escapeHTML(r.memo||'—')+'</td><td><span class="pill '+(r.status==='対応済み'?'done':'')+'">'+escapeHTML(r.status||'未対応')+'</span></td><td><div class="table-actions"><button class="small-btn" data-toggle="'+Number(r.id)+'">'+(r.status==='対応済み'?'未対応':'対応済み')+'</button><button class="small-btn delete" data-delete="'+Number(r.id)+'">削除</button></div></td></tr>').join('');
-$('emptyRecords').classList.toggle('hidden',visibleRecords.length>0);
+$('emptyRecords').classList.toggle('hidden',visibleRecords.length>0);$('emptyRecords').textContent=all.length?'条件に一致する記録がありません。検索条件を変更してください。':'受付記録はまだありません。';
 $('recordRows').querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const id=Number(b.dataset.toggle);writeData(readData().map(r=>r.id===id?{...r,status:r.status==='対応済み'?'未対応':'対応済み'}:r));renderRecords()});
 $('recordRows').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('この受付記録を削除しますか？')){writeData(readData().filter(r=>r.id!==Number(b.dataset.delete)));renderRecords()}});
 }
 ['searchInput','dateInput','statusInput','sortInput'].forEach(id=>$(id).addEventListener(id==='searchInput'?'input':'change',renderRecords));
 $('clearFilters').onclick=()=>{$('searchInput').value='';$('dateInput').value='';$('statusInput').value='';$('sortInput').value='new';renderRecords()};
+document.querySelectorAll('[data-insight-filter]').forEach(button=>button.addEventListener('click',()=>{
+ const mode=button.dataset.insightFilter;$('searchInput').value='';$('dateInput').value='';$('sortInput').value='new';
+ if(mode==='today')$('dateInput').value=new Date().toLocaleDateString('sv-SE');
+ $('statusInput').value=mode==='pending'?'未対応':mode==='done'?'対応済み':'';
+ renderRecords();$('recordRows').closest('.panel').scrollIntoView({behavior:prefers().motion?'auto':'smooth',block:'start'});
+}));
 $('bulkComplete').onclick=()=>{if(!visibleRecords.length){alert('対象の記録がありません。');return}if(confirm('表示中の'+visibleRecords.length+'件を対応済みにしますか？')){const ids=new Set(visibleRecords.map(r=>r.id));writeData(readData().map(r=>ids.has(r.id)?{...r,status:'対応済み'}:r));renderRecords()}};
 $('printBtn').onclick=()=>window.print();
 function download(filename,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
