@@ -363,6 +363,95 @@ button,.btn,.welcome-choice,.control-launch,.control-tool,.nav button{cursor:poi
  #welcomeScreen .choice-copy b{font-size:15px}
  #welcomeScreen .choice-copy>span{font-size:10px}
 }
+</style><style id="welcome-palette-follow-v1">
+/* Make the reception welcome screen use the same live palette as the rest of the app. */
+body #welcomeScreen{
+ --welcome-ink:var(--ink);
+ background:var(--bg)!important;
+ color:var(--ink)!important;
+}
+body #welcomeScreen:before,body #welcomeScreen:after{
+ border-color:var(--line)!important;
+ box-shadow:0 0 0 34px var(--soft),0 0 0 68px var(--soft)!important;
+}
+body #welcomeScreen .welcome-brand,
+body #welcomeScreen .welcome-brand small,
+body #welcomeScreen .welcome-clock-label,
+body #welcomeScreen .welcome-clock-card b,
+body #welcomeScreen .welcome-clock-card small,
+body #welcomeScreen .welcome-intro h1,
+body #welcomeScreen .welcome-intro>p,
+body #welcomeScreen .welcome-kicker,
+body #welcomeScreen .welcome-kicker span,
+body #welcomeScreen .welcome-note-index,
+body #welcomeScreen .welcome-intro-note b,
+body #welcomeScreen .welcome-intro-note small,
+body #welcomeScreen .welcome-footer-brand,
+body #welcomeScreen .welcome-footer-meta,
+body #welcomeScreen .welcome-footer-meta button{
+ color:var(--ink)!important;
+}
+body #welcomeScreen .welcome-brand .mark{
+ background:var(--accent)!important;color:var(--accent-contrast)!important;
+}
+body #welcomeScreen .welcome-clock-card,
+body #welcomeScreen .welcome-intro-rule,
+body #welcomeScreen .welcome-footer{
+ border-color:var(--line)!important;
+}
+body #welcomeScreen .welcome-intro-rule,
+body #welcomeScreen .welcome-kicker span{background:var(--line)!important}
+body #welcomeScreen .welcome-action-panel{
+ background:var(--paper)!important;border-color:var(--line)!important;
+}
+body #welcomeScreen .welcome-panel-heading h2,
+body #welcomeScreen .welcome-panel-heading>div>span,
+body #welcomeScreen .welcome-panel-mark,
+body #welcomeScreen .welcome-panel-foot{
+ color:var(--ink)!important;
+}
+body #welcomeScreen .welcome-choice{
+ background:var(--soft)!important;
+ border-color:var(--line)!important;
+ color:var(--ink)!important;
+}
+body #welcomeScreen .welcome-choice.primary{
+ background:var(--accent)!important;
+ border-color:var(--accent)!important;
+ color:var(--accent-contrast)!important;
+}
+body #welcomeScreen .welcome-choice .choice-icon{
+ background:var(--paper)!important;color:var(--accent)!important;
+}
+body #welcomeScreen .welcome-choice.primary .choice-icon{
+ background:#ffffff24!important;color:var(--accent-contrast)!important;
+}
+body #welcomeScreen .welcome-choice:hover{
+ border-color:var(--accent)!important;
+}
+body #welcomeScreen .welcome-util-btn,
+body #welcomeScreen .welcome-admin{
+ background:var(--paper)!important;
+ border-color:var(--line)!important;
+ color:var(--ink)!important;
+}
+body #welcomeScreen .welcome-util-btn:hover,
+body #welcomeScreen .welcome-admin:hover{
+ background:var(--soft)!important;border-color:var(--accent)!important;
+}
+body #welcomeScreen .welcome-service-strip,
+body #welcomeScreen .welcome-info-grid>div,
+body #welcomeScreen .welcome-info-grid small,
+body #welcomeScreen .welcome-info-grid b,
+body #welcomeScreen .welcome-info-grid span{
+ color:var(--muted)!important;border-color:var(--line)!important;
+}
+body #welcomeScreen .welcome-service-strip span:first-child{color:var(--accent)!important}
+body #welcomeScreen .welcome-service-strip i,
+body #welcomeScreen .welcome-panel-foot i{background:var(--accent)!important;box-shadow:none!important}
+body #welcomeScreen .welcome-panel-foot{border-color:var(--line)!important}
+body.dark #welcomeScreen .welcome-choice{background:var(--soft)!important;color:var(--ink)!important}
+body.dark #welcomeScreen .welcome-choice.primary{background:var(--accent)!important;color:var(--accent-contrast)!important}
 </style></head>
 <body>
 <main class="app">
