@@ -48,3 +48,15 @@ The current GitHub Pages site is a static, browser-local prototype. The PERSONAL
 - Valid scans create one auditable check-in event.
 - Invalid scans reveal no personal information.
 - Administrator controls require secure authentication.
+
+
+## Prototype implementation update
+A browser-local demo has been added to the PERSONAL QR admin screen:
+- Create one persistent demo QR per person with optional expiry date.
+- Display the QR and export it as PNG.
+- Print a PDF-style sheet through the browser print dialog.
+- Suspend/resume and delete a demo QR record.
+- Scan using the browser BarcodeDetector API where supported, or enter the demo token manually.
+- A successful demo validation creates a normal reception record in the same browser's local storage.
+
+This is intentionally a mock implementation. QR records and reception records are stored only in localStorage; the demo token is not a production credential. Camera scanning depends on browser support and a secure context (HTTPS/localhost). QR rendering uses a client-side library loaded from a CDN. No server authentication, cross-device sync, remote notifications, or production identity verification is provided.
