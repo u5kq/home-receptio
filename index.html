@@ -1012,7 +1012,26 @@ button:focus-visible,.btn:focus-visible,.control:focus-visible{outline:3px solid
  const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const status=(t,kind='')=>{const e=$d('displayState');if(e){e.textContent=t;e.className='display-state '+kind}};
  const waitIce=pc=>new Promise(resolve=>{if(pc.iceGatheringState==='complete')return resolve();const done=()=>{if(pc.iceGatheringState==='complete'){pc.removeEventListener('icegatheringstatechange',done);resolve()}};pc.addEventListener('icegatheringstatechange',done);setTimeout(resolve,15000)});
- function makeQr(id,data){const e=$d(id);e.innerHTML='';if(window.QRCode)new QRCode(e,{text:data,width:480,height:480,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});else e.textContent='QRコードライブラリを読み込めません'}
+  let qrLibraryPromise=null;
+  async function ensureQrLibrary(){
+   if(window.QRCode)return true;
+   if(qrLibraryPromise)return qrLibraryPromise;
+   qrLibraryPromise=(async()=>{
+    const urls=['https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js','https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js'];
+    for(const src of urls){
+     try{await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.async=true;script.onload=resolve;script.onerror=()=>reject(new Error('QRライブラリの読み込みに失敗しました'));document.head.appendChild(script);setTimeout(()=>reject(new Error('QRライブラリの読み込みがタイムアウトしました')),10000)});if(window.QRCode)return true}catch(e){}
+    }
+    throw new Error('QRコード生成ライブラリを読み込めません。通信環境を確認して再試行してください。');
+   })();
+   try{return await qrLibraryPromise}catch(e){qrLibraryPromise=null;throw e}
+  }
+  function makeQr(id,data){
+   const e=$d(id);if(!e)throw new Error('QRコード表示領域が見つかりません');
+   e.innerHTML='';
+   if(!window.QRCode)throw new Error('QRコード生成ライブラリが準備できていません');
+   new window.QRCode(e,{text:data,width:480,height:480,colorDark:'#111111',colorLight:'#ffffff',correctLevel:window.QRCode.CorrectLevel.L});
+   if(!e.querySelector('canvas, img'))throw new Error('QRコードを生成できませんでした');
+  }
  function closeCamera(){if(rtc.frame)cancelAnimationFrame(rtc.frame);rtc.frame=0;if(rtc.stream){rtc.stream.getTracks().forEach(t=>t.stop());rtc.stream=null}const v=$d('displayVideo');if(v)v.srcObject=null;const p=$d('displayCameraPlaceholder');if(p)p.style.display='grid'}
  async function startCamera(){if(!navigator.mediaDevices?.getUserMedia||!window.jsQR){$d('displayScanHint').textContent='このブラウザーではカメラ読み取りを利用できません。手動入力をご利用ください。';return}try{rtc.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});const v=$d('displayVideo');v.srcObject=rtc.stream;await v.play();$d('displayCameraPlaceholder').style.display='none';scan()}catch(e){$d('displayScanHint').textContent='カメラを起動できません。権限を確認するか、手動入力をご利用ください。'}}
  function scan(){const v=$d('displayVideo'),c=$d('displayCanvas'),ctx=c.getContext('2d',{willReadFrequently:true});if(v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0){const scale=Math.min(1,1600/v.videoWidth);c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);ctx.drawImage(v,0,0,c.width,c.height);const q=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'attemptBoth'});if(q){closeCamera();$d('displayManualData').value=q.data;applySignal(q.data);return}}rtc.frame=requestAnimationFrame(scan)}
