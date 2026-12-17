@@ -74,6 +74,57 @@ body.kiosk-mode.dark .kiosk-result{background:#202a24;color:#f4f4f4;border-color
 </style>
 <style>.folio-policy-entry{padding:14px 16px 22px;text-align:center;font:12px/1.7 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:#777}.folio-policy-entry a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style><link rel="icon" type="image/svg+xml" href="./icon.svg?v=1"><link rel="apple-touch-icon" href="./icon.svg"><style>
 .welcome-screen{min-height:calc(100vh - 150px);position:relative;display:grid;align-items:center;padding:clamp(24px,6vw,84px);margin:0 calc(clamp(14px,3vw,38px)*-1);background:radial-gradient(ellipse at 78% 20%,#333 0%,#171717 35%,#090909 78%);color:#fff;overflow:hidden}.welcome-screen:before{content:"";position:absolute;width:48vw;height:48vw;max-width:620px;max-height:620px;border:1px solid #ffffff18;border-radius:50%;right:-12vw;top:8%;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}.welcome-brand{position:absolute;top:clamp(20px,4vw,42px);left:clamp(24px,6vw,84px);display:flex;align-items:center;gap:12px;font-size:12px;font-weight:850;letter-spacing:.16em}.welcome-brand .mark{background:#fff;color:#111}.welcome-brand small{display:block;font-size:9px;color:#aaa;margin-top:4px}.welcome-copy{position:relative;z-index:1;width:min(680px,100%);margin:65px auto 20px 5%}.welcome-copy .eyebrow{color:#aaa}.welcome-copy h1{font-size:clamp(54px,10vw,104px);letter-spacing:-.075em;margin:20px 0}.welcome-copy>p{color:#c6c6c6;font-size:clamp(14px,2vw,18px);line-height:1.8}.welcome-actions{display:grid;gap:12px;max-width:530px;margin-top:38px}.welcome-choice{display:grid;grid-template-columns:56px 1fr 24px;align-items:center;gap:16px;text-align:left;padding:18px 20px;border:1px solid #ffffff38;border-radius:17px;background:#ffffff0b;color:white;min-height:88px}.welcome-choice.primary{background:#fff;color:#111;border-color:#fff}.welcome-choice b{display:block;font-size:16px}.welcome-choice small{display:block;margin-top:5px;font-size:11px;opacity:.68}.choice-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#ffffff18;font-size:24px}.primary .choice-icon{background:#111;color:white}.welcome-foot{margin-top:40px;color:#777;font-size:9px;letter-spacing:.2em}.welcome-admin{position:absolute;right:clamp(20px,4vw,48px);top:clamp(20px,4vw,42px);border:1px solid #ffffff30;background:transparent;color:#ddd;border-radius:999px;padding:10px 18px;font-size:11px}.kiosk-mode .app{max-width:none;padding:0 28px 24px}.kiosk-mode .header,.kiosk-mode .intro,.kiosk-mode .footer{display:none}.kiosk-mode .page{min-height:100vh}.kiosk-mode .welcome-screen{min-height:100vh;margin:0 -28px}.kiosk-mode .kiosk-head{padding-top:24px}.batch-tools{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.batch-tools h4{margin:0 0 8px}.batch-tools p{font-size:12px;color:var(--muted);line-height:1.7}.batch-tools textarea{width:100%;margin:8px 0}.batch-tools .btn{margin:5px 5px 5px 0}@media(max-width:680px){.welcome-screen{margin:0 -14px;padding:26px;min-height:calc(100vh - 30px)}.welcome-copy{margin:80px auto 20px}.welcome-copy h1{font-size:58px}.welcome-brand{left:24px}.welcome-admin{right:20px}.kiosk-mode .app{padding:0 14px}.kiosk-mode .welcome-screen{margin:0 -14px}.welcome-choice{grid-template-columns:46px 1fr 18px;padding:14px}.choice-icon{width:42px;height:42px}}
+</style><style>
+/* 2026 UX refinement: clear flow, touch targets, transitions and navigation */
+:root{--motion-fast:180ms;--motion-page:280ms}
+button,.btn,.welcome-choice,.nav button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,.btn:focus-visible,.welcome-choice:focus-visible,.nav button:focus-visible{outline:3px solid #8da8ff;outline-offset:4px}
+.page-enter{animation:pageEnter var(--motion-page) cubic-bezier(.2,.75,.25,1) both}
+@keyframes pageEnter{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.welcome-screen{isolation:isolate}
+.welcome-copy{width:min(760px,100%);margin-left:clamp(0px,4vw,52px)}
+.welcome-actions{max-width:620px;gap:14px}
+.welcome-choice{min-height:100px;padding:20px 24px;border-radius:20px;grid-template-columns:60px minmax(0,1fr) 28px;transition:transform var(--motion-fast),background var(--motion-fast),border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.welcome-choice:hover{transform:translateY(-2px);box-shadow:0 12px 30px #0003}
+.welcome-choice:active{transform:scale(.985)}
+.welcome-choice b{font-size:clamp(16px,1.5vw,19px)}
+.welcome-choice small{font-size:12px;line-height:1.5}
+.choice-icon{width:54px;height:54px;font-size:26px}
+.welcome-admin{min-height:44px;padding:11px 20px}
+.kiosk-head{align-items:center}
+.kiosk-head>div:nth-child(2){flex:1}
+.kiosk-head .btn{min-height:46px}
+.kiosk-step{transition:transform var(--motion-fast),border-color var(--motion-fast)}
+.kiosk-step:hover{transform:translateY(-2px);border-color:#c6cbd2}
+.kiosk-manual{margin:18px 0 0;border:1px solid #dfe2e6;background:#fff;border-radius:18px;padding:17px 20px;color:#15191f}
+.kiosk-manual summary{cursor:pointer;font-size:13px;font-weight:800;min-height:30px;display:flex;align-items:center}
+.kiosk-manual[open]{padding-bottom:22px}
+.kiosk-manual .layout{margin-top:18px!important}
+.kiosk-manual .panel{box-shadow:none}
+.manual-flow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.manual-flow-head h2{font-size:20px;margin:0}
+.flow-back{min-height:46px!important;padding:12px 18px!important}
+.nav{position:sticky;top:8px;z-index:40;padding:9px;background:#ffffffed;backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px #0000000a}
+.nav button{min-height:42px;padding:10px 16px}
+body.dark .nav{background:#171717ed}
+.admin-top{padding:6px 0 12px}
+.admin-actions .btn,.form-actions .btn,.qr-person-actions button{min-height:42px}
+@media(max-width:680px){
+ .welcome-screen{min-height:100svh;padding:24px}
+ .welcome-copy{margin:80px auto 20px}
+ .welcome-actions{gap:11px;margin-top:28px}
+ .welcome-choice{min-height:86px;padding:14px 15px;grid-template-columns:46px minmax(0,1fr) 20px;gap:12px}
+ .choice-icon{width:44px;height:44px;font-size:22px}
+ .welcome-choice b{font-size:15px}.welcome-choice small{font-size:10px}
+ .kiosk-head{display:grid!important;grid-template-columns:1fr auto;gap:12px}
+ .kiosk-head>div:nth-child(2){grid-column:1/-1;grid-row:1}
+ .kiosk-head>#backWelcome{grid-column:1;grid-row:2;justify-self:start}
+ .kiosk-head>.kiosk-live{grid-column:2;grid-row:2}
+ .kiosk-head h1{font-size:clamp(25px,7vw,36px)}
+ .nav{top:4px;gap:5px;overflow-x:auto;flex-wrap:nowrap}
+ .nav button{white-space:nowrap;flex:0 0 auto}
+}
+@media(prefers-reduced-motion:reduce){.page-enter{animation:none}.welcome-choice,.kiosk-step{transition:none}}
 </style></head>
 <body>
 <main class="app">
@@ -102,6 +153,7 @@ body.kiosk-mode.dark .kiosk-result{background:#202a24;color:#f4f4f4;border-color
 </aside>
 </div>
 <details class="kiosk-manual"><summary>QRコードが使えない場合はこちら（手動受付）</summary>
+<div class="manual-flow-head"><h2>手動で受付</h2><button class="btn flow-back" id="manualBackWelcome" type="button">← 受付トップへ戻る</button></div>
 <div class="layout" style="margin-top:16px"><div class="panel"><h3 class="panel-title">受付情報</h3><p class="panel-desc">必要事項をご入力ください。</p><form id="visitorForm">
 <div class="field"><label for="visitorName">お名前 <span class="required">必須</span></label><input class="control" id="visitorName" maxlength="50" autocomplete="name" placeholder="例）山田 太郎" required></div>
 <div class="field"><label for="purpose">ご用件 <span class="required">必須</span></label><select class="control" id="purpose" required><option value="">選択してください</option><option>ご訪問</option><option>お届け物</option><option>点検・工事</option><option>その他</option></select></div>
@@ -225,8 +277,8 @@ $('resetSettings').onclick=()=>{localStorage.removeItem(PREF_KEY);loadSettings()
 
 let kioskStream=null,kioskFrame=null,kioskDetector=null,kioskLastToken='',kioskLastSeen=0,kioskBusy=false,kioskDetectPending=false;
 function setKioskState(state,message){const live=$('kioskCameraState'),indicator=$('kioskCameraIndicator'),placeholder=$('kioskCameraPlaceholder');if(!live)return;live.textContent=state==='live'?'CAMERA LIVE':state==='error'?'CAMERA ERROR':'CAMERA STARTING';$('kioskCameraState').parentElement.classList.toggle('is-live',state==='live');indicator.textContent=state==='live'?'● カメラ稼働中':state==='error'?'● 接続エラー':'● 起動中';placeholder.style.display=state==='live'?'none':'flex';if(message)$('kioskHint').textContent=message}
-async function startKioskCamera(){if(kioskStream||!$('visitorPage').classList.contains('active'))return;if(!navigator.mediaDevices?.getUserMedia){setKioskState('error','このブラウザーではカメラを利用できません。');return}try{kioskStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:prefers().scanFacing||'environment'},width:{ideal:1280},height:{ideal:720}}});$('kioskVideo').srcObject=kioskStream;await $('kioskVideo').play();setKioskState('live','カメラは受付画面を開いている間、継続して読み取りを行います。');if('BarcodeDetector'in window){try{kioskDetector=new BarcodeDetector({formats:['qr_code']})}catch{kioskDetector=null}}scanKioskFrame()}catch(err){kioskStream=null;setKioskState('error',err.name==='NotAllowedError'?'カメラの使用が許可されていません。ブラウザー設定でカメラを許可してください。':'カメラを起動できません。HTTPS接続とカメラ設定をご確認ください。')}}
-function scanKioskFrame(){if(!kioskStream||!$('visitorPage').classList.contains('active'))return;const video=$('kioskVideo');if(video.readyState>=2){if(kioskDetector&&!kioskDetectPending){kioskDetectPending=true;kioskDetector.detect(video).then(codes=>{if(codes.length)processKioskToken(codes[0].rawValue);else rearmKioskScan()}).catch(()=>{}).finally(()=>{kioskDetectPending=false})}else if(window.jsQR){const canvas=$('kioskCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});canvas.width=Math.min(video.videoWidth,960);canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);ctx.drawImage(video,0,0,canvas.width,canvas.height);const data=ctx.getImageData(0,0,canvas.width,canvas.height);const result=jsQR(data.data,data.width,data.height,{inversionAttempts:'dontInvert'});if(result)processKioskToken(result.data);else rearmKioskScan()}else{$('kioskHint').textContent='この環境のQR読み取りに対応していません。手動受付をご利用ください。'}}kioskFrame=requestAnimationFrame(scanKioskFrame)}
+async function startKioskCamera(){if(kioskStream||!$('visitorPage').classList.contains('active'))return;if(!navigator.mediaDevices?.getUserMedia){setKioskState('error','このブラウザーではカメラを利用できません。');return}try{kioskStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:prefers().scanFacing||'environment'},width:{ideal:1280},height:{ideal:720}}});$('kioskVideo').srcObject=kioskStream;await $('kioskVideo').play();setKioskState('live','カメラは受付画面を開いている間、継続して読み取りを行います。');if('BarcodeDetector'in window){try{kioskDetector=new BarcodeDetector({formats:['qr_code']})}catch{kioskDetector=null}}scanKioskFrame()}catch(err){if(kioskStream)kioskStream.getTracks().forEach(t=>t.stop());kioskStream=null;$('kioskVideo').srcObject=null;setKioskState('error',err.name==='NotAllowedError'?'カメラの使用が許可されていません。ブラウザー設定でカメラを許可してください。':'カメラを起動できません。HTTPS接続とカメラ設定をご確認ください。')}}
+function scanKioskFrame(){if(!kioskStream||!$('visitorPage').classList.contains('active'))return;const video=$('kioskVideo');if(video.readyState>=2){if(kioskDetector){if(!kioskDetectPending){kioskDetectPending=true;kioskDetector.detect(video).then(codes=>{if(codes.length)processKioskToken(codes[0].rawValue);else rearmKioskScan()}).catch(()=>{}).finally(()=>{kioskDetectPending=false})}}else if(window.jsQR){const canvas=$('kioskCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});canvas.width=Math.min(video.videoWidth,960);canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);ctx.drawImage(video,0,0,canvas.width,canvas.height);const data=ctx.getImageData(0,0,canvas.width,canvas.height);const result=jsQR(data.data,data.width,data.height,{inversionAttempts:'dontInvert'});if(result)processKioskToken(result.data);else rearmKioskScan()}else{$('kioskHint').textContent='この環境のQR読み取りに対応していません。手動受付をご利用ください。'}}kioskFrame=requestAnimationFrame(scanKioskFrame)}
 function rearmKioskScan(){if(Date.now()-kioskLastSeen>1300){kioskLastToken='';kioskBusy=false}}
 function processKioskToken(token){const now=Date.now();kioskLastSeen=now;if(kioskBusy||token===kioskLastToken)return;kioskBusy=true;kioskLastToken=token;const p=readQrPeople().find(x=>x.token===String(token).trim());const box=$('kioskResult');if(!p){box.className='kiosk-result is-error';box.innerHTML='<span class="kiosk-result-icon">!</span><div><b>登録されていないQRコードです</b><p>管理者に確認するか、別のQRコードをお試しください。</p></div>';return}if(!qrValid(p)){box.className='kiosk-result is-error';box.innerHTML='<span class="kiosk-result-icon">!</span><div><b>'+(p.status==='stopped'?'このQRコードは停止されています':'QRコードの有効期限が切れています')+'</b><p>管理者にお問い合わせください。</p></div>';return}const ticket=issueTicket();const records=readData();records.unshift({id:Date.now(),name:p.name,purpose:p.purpose||'QR受付',memo:'PERSONAL QR（テスト受付）',ticketNo:ticket,at:new Date().toISOString(),status:'未対応'});writeData(records);box.className='kiosk-result is-success';box.innerHTML='<span class="kiosk-result-icon">✓</span><div><b>'+escapeHTML(p.name)+' さん、受付が完了しました</b><p>ご来訪ありがとうございます。'+(ticket?'受付番号：'+escapeHTML(ticket):'担当者へお声がけください。')+'</p>'+(ticket&&prefers().ticketMode==='print'?'<button class="small-btn" id="kioskPrintTicket" type="button">受付票を印刷</button>':'')+'</div>';if(ticket&&prefers().ticketMode==='print')$('kioskPrintTicket').onclick=()=>printTicket(ticket,p.name);if(navigator.vibrate)navigator.vibrate(80);setTimeout(()=>{if(box.classList.contains('is-success')){box.className='kiosk-result';box.innerHTML='<span class="kiosk-result-icon">◎</span><div><b>次のQRコードをお待ちしています</b><p>続けて次の方のQRコードをかざしてください。</p></div>'}},4500)}
 function stopKioskCamera(){if(kioskFrame)cancelAnimationFrame(kioskFrame);kioskFrame=null;if(kioskStream)kioskStream.getTracks().forEach(t=>t.stop());kioskStream=null;kioskDetector=null;kioskBusy=false;kioskDetectPending=false;kioskLastToken='';const video=$('kioskVideo');if(video){video.pause();video.srcObject=null}if($('kioskCameraState'))setKioskState('idle','カメラは停止しています。')}
@@ -235,8 +287,12 @@ function showWelcome(){ $('welcomeScreen').style.display='grid';document.querySe
 showWelcome();
 function showQrFlow(){ $('welcomeScreen').style.display='none';document.querySelector('.kiosk-head').style.display='flex';document.querySelector('.kiosk-grid').style.display='grid';document.querySelector('.kiosk-manual').style.display='';startKioskCamera()}
 $('startQrFlow').onclick=showQrFlow;
-$('startManualFlow').onclick=()=>{$('welcomeScreen').style.display='none';document.querySelector('.kiosk-head').style.display='none';document.querySelector('.kiosk-grid').style.display='none';document.querySelector('.kiosk-manual').style.display='';document.querySelector('.kiosk-manual').open=true;stopKioskCamera();$('visitorName').focus()};
+$('startManualFlow').onclick=()=>{$('welcomeScreen').style.display='none';document.querySelector('.kiosk-head').style.display='none';document.querySelector('.kiosk-grid').style.display='none';document.querySelector('.kiosk-manual').style.display='';document.querySelector('.kiosk-manual').open=true;stopKioskCamera();$('visitorName').focus();document.querySelector('.kiosk-manual').scrollIntoView({behavior:prefers().motion?'auto':'smooth',block:'start'})};
 $('backWelcome').onclick=showWelcome;
+$('manualBackWelcome').onclick=()=>{document.querySelector('.kiosk-manual').open=false;showWelcome()};
+// Escape is a predictable back action on the visitor terminal.
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('visitorPage').classList.contains('active')){if(document.querySelector('.kiosk-manual').open){document.querySelector('.kiosk-manual').open=false;showWelcome()}else if($('welcomeScreen').style.display==='none')showWelcome()}});
+
 $('welcomeAdminButton').onclick=openLogin;
 const QR_STORE_KEY='homeReceptionPersonalQrDemoV1';
 let qrCameraStream=null,qrScanLoop=null;
