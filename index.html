@@ -173,7 +173,7 @@ let pending=null,loggedIn=false,visibleRecords=[];
 function readData(){try{const raw=localStorage.getItem(DATA_KEY);if(raw)return JSON.parse(raw);const old=JSON.parse(localStorage.getItem(OLD_KEY)||'[]');return Array.isArray(old)?old.map((r,i)=>({...r,id:r.id||Date.now()+i,status:r.status||'未対応'})):[]}catch{return[]}}
 function writeData(rows){localStorage.setItem(DATA_KEY,JSON.stringify(rows))}
 function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function page(id){if(id!=='visitorPage')stopKioskCamera();document.body.classList.toggle('kiosk-mode',id==='visitorPage');document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===id));document.querySelectorAll('#adminNav [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('adminNav').classList.toggle('hidden',!loggedIn||!['adminPage','settingsPage','qrPage'].includes(id));window.scrollTo({top:0,behavior:prefers().motion?'auto':'smooth'});if(id==='visitorPage')showWelcome()}
+function page(id){if(id!=='visitorPage')stopKioskCamera();const previous=document.querySelector('.page.active');if(previous&&previous.id!==id)previous.classList.remove('page-enter');document.body.classList.toggle('kiosk-mode',id==='visitorPage');document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id===id));document.querySelectorAll('#adminNav [data-page]').forEach(b=>{const active=b.dataset.page===id;b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});$('adminNav').classList.toggle('hidden',!loggedIn||!['adminPage','settingsPage','qrPage'].includes(id));const current=$(id);if(current){current.classList.remove('page-enter');void current.offsetWidth;current.classList.add('page-enter');const heading=current.querySelector('h1,h2');if(heading){heading.setAttribute('tabindex','-1');setTimeout(()=>heading.focus({preventScroll:true}),80)}}window.scrollTo({top:0,behavior:prefers().motion?'auto':'smooth'});if(id==='visitorPage')showWelcome()}
 function prefers(){try{return JSON.parse(localStorage.getItem(PREF_KEY)||'{}')}catch{return{}}}
 function applySettings(p){document.body.classList.toggle('dark',p.theme==='dark');document.body.classList.toggle('compact',p.density==='compact');document.body.style.setProperty('--scale',p.size||'1');document.querySelector('.app').style.maxWidth=(p.width||'1280')+'px';document.body.classList.toggle('reduce-motion',!!p.motion)}
 function loadSettings(){const p=prefers();$('welcomeTitleSetting').value=p.welcomeTitle||'ようこそ。';$('welcomeMessageSetting').value=p.welcomeMessage||'ご来訪ありがとうございます。受付方法をお選びください。';$('scanFacingSetting').value=p.scanFacing||'environment';$('themeSetting').value=p.theme||'light';$('sizeSetting').value=p.size||'1';$('widthSetting').value=p.width||'1280';$('densitySetting').value=p.density||'normal';$('motionSetting').checked=!!p.motion;$('ticketModeSetting').value=p.ticketMode||'off';$('ticketPrefixSetting').value=p.ticketPrefix??'A-'}
@@ -183,6 +183,7 @@ function applyWelcomeSettings(){const p=prefers();$('welcomeTitleDisplay').textC
 applyWelcomeSettings();
 function hashPassword(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)}
 function openLogin(){const exists=!!localStorage.getItem(PASS_KEY);$('loginTitle').textContent=exists?'管理者ログイン':'管理者パスワード設定';$('loginDescription').textContent=exists?'設定済みのパスワードを入力してください。':'初回のみ、この端末で使用するパスワードを設定します（8文字以上）。';$('loginSubmit').textContent=exists?'ログイン　→':'設定してログイン　→';$('adminPassword').value='';page('loginPage')}
+document.querySelectorAll('#adminNav [data-page]').forEach(button=>button.addEventListener('click',()=>{if(!loggedIn){openLogin();return}if(button.dataset.page==='settingsPage')loadSettings();if(button.dataset.page==='qrPage')renderQrPeople();page(button.dataset.page)}));
 $('adminOpen').addEventListener('click',openLogin);
 $('settingsOpen').addEventListener('click',()=>{if(loggedIn){loadSettings();page('settingsPage')}else{loadSettings();page('settingsPage')}});
 $('themeQuick').addEventListener('click',()=>{const p=prefers();p.theme=p.theme==='dark'?'light':'dark';localStorage.setItem(PREF_KEY,JSON.stringify(p));applySettings(p)});
@@ -275,5 +276,33 @@ button,input,select,textarea{touch-action:manipulation}
 @media (min-width:521px) and (max-width:800px){.app{width:min(100% - 36px,720px)}.header{align-items:flex-start;flex-wrap:wrap}.header-right{width:100%;display:flex;flex-wrap:wrap;gap:8px}.layout{grid-template-columns:minmax(0,1fr)}.panel{padding:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.app{width:calc(100% - 24px)}.header{align-items:flex-start}.header-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.header-right>*{min-width:0}.intro h1{font-size:clamp(36px,11vw,52px)}}
 </style>
-</body>
+<style>
+/* Interaction and navigation refinement */
+:root{--ease-out:cubic-bezier(.2,.75,.25,1)}
+button,.btn,.icon-btn,.nav button,.welcome-choice{transition:transform .18s var(--ease-out),background .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease}
+button:hover,.btn:hover,.nav button:hover,.welcome-choice:hover{transform:translateY(-2px);box-shadow:0 8px 24px #00000012}
+button:active,.btn:active,.nav button:active,.welcome-choice:active{transform:translateY(0) scale(.985)}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.page.active.page-enter{animation:pageArrive .38s var(--ease-out) both}
+@keyframes pageArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#adminNav:not(.hidden){position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;padding:10px 12px;margin:0 0 24px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(16px);box-shadow:0 8px 28px #00000008}
+#adminNav button{border:0;background:transparent;border-radius:10px;padding:11px 16px;color:var(--muted);font-weight:700;font-size:13px}
+#adminNav button.active{background:var(--ink);color:var(--paper)}
+#adminNav #logoutNav{margin-left:auto;color:#a33}
+.page-head,.admin-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.page-head h2,.admin-top h2{letter-spacing:-.045em}
+.panel{transition:box-shadow .2s ease,border-color .2s ease}
+.panel:focus-within{border-color:#b8b8b4}
+.field{margin-bottom:18px}
+.field label{display:block;margin-bottom:8px;font-weight:700}
+.control{min-height:48px;border-radius:12px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.form-actions .btn{min-height:48px;padding-inline:20px}
+.kiosk-head .btn{min-height:44px}
+.welcome-choice{min-height:94px}
+.welcome-choice:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button:focus-visible,.btn:focus-visible,.control:focus-visible{outline:3px solid #777;outline-offset:3px}
+@media(max-width:640px){#adminNav:not(.hidden){overflow-x:auto;justify-content:flex-start;top:0;border-radius:0 0 14px 14px;margin:0 -13px 18px;padding:8px 12px;scrollbar-width:none}#adminNav button{white-space:nowrap;padding:10px 12px;font-size:12px}.page-head,.admin-top{align-items:stretch;flex-direction:column}.admin-actions{display:flex;flex-wrap:wrap;gap:8px}.admin-actions .btn{flex:1 1 auto}.form-actions .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.page.active.page-enter{animation:none}button,.btn,.nav button,.welcome-choice{transition:none}}
+</style></body>
 </html>
