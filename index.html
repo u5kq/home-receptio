@@ -307,6 +307,62 @@ button,.btn,.welcome-choice,.control-launch,.control-tool,.nav button{cursor:poi
 @media(max-width:700px){.welcome-screen{min-height:calc(100svh - 20px);padding:20px;gap:32px}.welcome-topbar{display:grid;grid-template-columns:1fr;gap:18px}.welcome-top-actions{max-width:none;display:grid;grid-template-columns:auto 1fr;align-items:center;justify-content:stretch;gap:10px}.welcome-clock-card{grid-row:1;grid-column:1;min-width:0;padding-right:12px}.welcome-utility{grid-row:1;grid-column:2;justify-content:flex-end}.welcome-admin{grid-row:2;grid-column:1/-1;justify-self:start}.welcome-main{grid-template-columns:1fr;gap:24px}.welcome-intro h1{font-size:clamp(44px,12vw,62px);margin:14px 0}.welcome-intro-rule{margin:20px 0 14px}.welcome-action-panel{padding:20px}.welcome-choice{min-height:90px}.welcome-footer{align-items:flex-start;flex-direction:column}.welcome-footer-meta{flex-wrap:wrap;line-height:1.6}.control-hero-meta{align-items:flex-end;flex-direction:column;gap:8px}}
 @media(max-width:420px){.welcome-top-actions{grid-template-columns:1fr}.welcome-clock-card{grid-column:1;grid-row:1;text-align:left;border-right:0;border-bottom:1px solid #dce3dd;padding:0 0 8px}.welcome-utility{grid-column:1;grid-row:2;justify-content:flex-start}.welcome-admin{grid-row:3}.welcome-footer-meta{display:grid;gap:8px}}
 @media(prefers-reduced-motion:reduce){.welcome-choice,.welcome-util-btn,.welcome-admin,button,.btn{transition:none!important}.page-enter{animation:none!important}}
+</style><style id="reception-touch-layout-v1">
+/* Reception screen: larger, clearer touch targets */
+#welcomeScreen .welcome-main{gap:clamp(24px,5vw,72px)}
+#welcomeScreen .welcome-action-panel{padding:clamp(22px,3vw,34px)}
+#welcomeScreen .welcome-panel-heading{margin-bottom:20px}
+#welcomeScreen .welcome-panel-heading h2{font-size:clamp(20px,2vw,24px)}
+#welcomeScreen .welcome-actions{gap:14px}
+#welcomeScreen .welcome-choice{
+ min-height:116px;
+ grid-template-columns:56px minmax(0,1fr) 28px;
+ gap:16px;
+ padding:20px 22px;
+ border-radius:15px;
+}
+#welcomeScreen .choice-icon{width:54px;height:54px;border-radius:13px}
+#welcomeScreen .choice-icon svg{width:26px;height:26px}
+#welcomeScreen .choice-copy small{font-size:9px;margin-bottom:7px}
+#welcomeScreen .choice-copy b{font-size:clamp(16px,1.55vw,19px);line-height:1.4}
+#welcomeScreen .choice-copy>span{font-size:12px;line-height:1.6;margin-top:6px}
+#welcomeScreen .choice-arrow{font-size:23px}
+#welcomeScreen .welcome-util-btn,#welcomeScreen .welcome-admin{min-height:44px;padding:10px 14px;font-size:11px}
+#welcomeScreen button:focus-visible{outline:3px solid #47785b;outline-offset:3px}
+.kiosk-head .btn,.kiosk-camera-footer .btn,.kiosk-manual .btn{min-height:48px;padding:12px 18px}
+@media(max-width:900px){
+ #welcomeScreen .welcome-main{grid-template-columns:1fr;max-width:680px;gap:24px}
+ #welcomeScreen .welcome-intro{max-width:100%}
+ #welcomeScreen .welcome-intro-rule{margin:22px 0 14px}
+ #welcomeScreen .welcome-action-panel{width:100%}
+}
+@media(max-width:700px){
+ #welcomeScreen .welcome-screen{gap:26px}
+ #welcomeScreen .welcome-main{gap:20px}
+ #welcomeScreen .welcome-action-panel{padding:19px;border-radius:16px}
+ #welcomeScreen .welcome-panel-heading{margin-bottom:16px}
+ #welcomeScreen .welcome-actions{gap:12px}
+ #welcomeScreen .welcome-choice{
+  min-height:104px;
+  grid-template-columns:50px minmax(0,1fr) 24px;
+  gap:13px;
+  padding:16px;
+  border-radius:13px;
+ }
+ #welcomeScreen .choice-icon{width:48px;height:48px}
+ #welcomeScreen .choice-icon svg{width:24px;height:24px}
+ #welcomeScreen .choice-copy b{font-size:16px}
+ #welcomeScreen .choice-copy>span{font-size:11px}
+ #welcomeScreen .choice-arrow{font-size:21px}
+ #welcomeScreen .welcome-util-btn,#welcomeScreen .welcome-admin{min-height:44px;font-size:11px}
+ .kiosk-head .btn,.kiosk-camera-footer .btn,.kiosk-manual .btn{min-height:50px;padding:13px 17px;font-size:13px}
+}
+@media(max-width:380px){
+ #welcomeScreen .welcome-choice{grid-template-columns:44px minmax(0,1fr) 20px;padding:14px;gap:11px;min-height:100px}
+ #welcomeScreen .choice-icon{width:44px;height:44px}
+ #welcomeScreen .choice-copy b{font-size:15px}
+ #welcomeScreen .choice-copy>span{font-size:10px}
+}
 </style></head>
 <body>
 <main class="app">
