@@ -1007,7 +1007,7 @@ button:focus-visible,.btn:focus-visible,.control:focus-visible{outline:3px solid
 (()=>{
  const $d=id=>document.getElementById(id);
  const rtc={peers:new Map(),displayPc:null,displayChannel:null,stream:null,frame:0,role:null};
- const enc=o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')};
+  const enc=o=>{const bytes=new TextEncoder().encode(JSON.stringify(o));let bin='';bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).split('+').join('-').split('/').join('_').replace(/=+$/,'')};
  const dec=t=>{let x=String(t).trim().replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';const bin=atob(x),bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))};
  const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const status=(t,kind='')=>{const e=$d('displayState');if(e){e.textContent=t;e.className='display-state '+kind}};
