@@ -607,7 +607,7 @@ applyWelcomeSettings();
 function hashPassword(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)}
 function openLogin(target='adminPage'){loginReturnPage=document.querySelector('.page.active')?.id||'homePage';adminDestination=target;const exists=!!localStorage.getItem(PASS_KEY);$('loginTitle').textContent=exists?'管理者ログイン':'管理者パスワード設定';$('loginDescription').textContent=exists?'設定済みのパスワードを入力してください。':'初回のみ、この端末で使用するパスワードを設定します（8文字以上）。';$('loginSubmit').textContent=exists?'ログイン　→':'設定してログイン　→';$('adminPassword').value='';page('loginPage')}
 document.querySelectorAll('#adminNav [data-page]').forEach(button=>button.addEventListener('click',()=>{const destination=button.dataset.page;if(!destination)return;if(!loggedIn){openLogin(destination);return}if(destination==='settingsPage')loadSettings();if(destination==='qrPage')renderQrPeople();page(destination)}));
-$('adminOpen').addEventListener('click',openLogin);
+$('adminOpen').addEventListener('click',()=>openLogin('adminPage'));
 $('homeStartReception').onclick=()=>page('visitorPage');
 $('homeStartFullscreen').onclick=async()=>{try{if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();document.querySelector('.app').classList.add('focus-mode')}catch{document.querySelector('.app').classList.add('focus-mode')}syncFullscreenButton();page('visitorPage')};
 $('homeOpenSettings').onclick=()=>openLogin('settingsPage');
@@ -726,7 +726,7 @@ $('manualBackWelcome').onclick=()=>{document.querySelector('.kiosk-manual').open
 // Escape is a predictable back action on the visitor terminal.
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('visitorPage').classList.contains('active')){if(document.querySelector('.kiosk-manual').open){document.querySelector('.kiosk-manual').open=false;showWelcome()}else if($('welcomeScreen').style.display==='none')showWelcome()}});
 
-$('welcomeAdminButton').onclick=openLogin;
+$('welcomeAdminButton').onclick=()=>openLogin('adminPage');
 const QR_STORE_KEY='homeReceptionPersonalQrDemoV1';
 let qrCameraStream=null,qrScanLoop=null;
 function readQrPeople(){try{const x=JSON.parse(localStorage.getItem(QR_STORE_KEY)||'[]');return Array.isArray(x)?x:[]}catch{return[]}}
