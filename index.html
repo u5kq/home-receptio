@@ -185,14 +185,14 @@ body.control-mode #fullscreenToggle{display:none}
 .workflow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .workflow-card{border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:16px;min-height:145px}
 .workflow-state{display:inline-block;font-size:9px;font-weight:850;padding:5px 8px;border-radius:99px;margin-bottom:12px}
-.workflow-state.existing{background:#e8f3ec;color:#276b43}.workflow-state.planned{background:var(--soft);color:var(--muted)}
+.workflow-state.existing{background:#e8f3ec;color:#276b43}.workflow-state.partial{background:#edf1f8;color:#405b82}.workflow-state.planned{background:var(--soft);color:var(--muted)}
 .workflow-card b{display:block;font-size:13px}.workflow-card p{font-size:10px;color:var(--muted);line-height:1.7;margin:7px 0 0}
 .control-bottom-note{display:flex;gap:14px;align-items:flex-start;padding:15px 17px;border:1px solid var(--line);border-radius:14px;margin-top:14px;font-size:10px;line-height:1.7}
 .control-bottom-note b{white-space:nowrap}
 .control-bottom-note span{color:var(--muted)}
 .kiosk-url-panel{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 .kiosk-url-panel b,.kiosk-url-panel small{display:block}.kiosk-url-panel b{font-size:13px}.kiosk-url-panel small{font-size:10px;color:var(--muted);margin-top:6px}
-body.dark .workflow-state.existing{background:#1c3828;color:#a9e1bd}
+body.dark .workflow-state.existing{background:#1c3828;color:#a9e1bd}body.dark .workflow-state.partial{background:#222e40;color:#b7cbed}
 body.dark .control-hero{background:linear-gradient(135deg,#202020,#171717)}
 @media(max-width:850px){.control-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){.control-hero-row{align-items:flex-start;flex-direction:column}.control-launches{grid-template-columns:1fr}.control-stats{gap:8px}.control-stat{padding:14px}.control-stat strong{font-size:27px}.control-tools{grid-template-columns:1fr}.control-tool{min-height:170px}.workflow-grid{grid-template-columns:1fr 1fr}.workflow-card{padding:12px;min-height:160px}.control-section-head{align-items:flex-start}.kiosk-url-panel{align-items:flex-start;flex-direction:column;width:100%}.kiosk-url-panel .btn{width:100%}.control-bottom-note{flex-direction:column;gap:4px}}
@@ -226,7 +226,7 @@ body.dark .control-hero{background:linear-gradient(135deg,#202020,#171717)}
  <div class="workflow-grid">
   <div class="workflow-card"><span class="workflow-state existing">現在利用可能</span><b>受付番号・受付票</b><p>受付番号の発行と印刷。番号表示の有無も設定できます。</p></div>
   <div class="workflow-card"><span class="workflow-state existing">現在利用可能</span><b>個人QRチェックイン</b><p>登録済みQRの読み取り、有効期限・停止状態の確認。</p></div>
-  <div class="workflow-card"><span class="workflow-state planned">次期拡張候補</span><b>入館・退館管理</b><p>在館中の来訪者と退館済みの人を分けて把握。</p></div>
+  <div class="workflow-card"><span class="workflow-state partial">一部利用可能</span><b>入館・退館管理</b><p>新規受付の在館・退館・再入館を記録。詳細な履歴管理は今後拡張。</p></div>
   <div class="workflow-card"><span class="workflow-state planned">次期拡張候補</span><b>来訪予定・事前登録</b><p>予約済みの来訪者を当日の受付一覧と照合。</p></div>
   <div class="workflow-card"><span class="workflow-state planned">次期拡張候補</span><b>担当者への到着通知</b><p>来訪者の到着を担当者へ知らせる仕組み。</p></div>
   <div class="workflow-card"><span class="workflow-state planned">次期拡張候補</span><b>荷物・配送受付</b><p>配達物の受取先・到着時刻・受渡状況を記録。</p></div>
