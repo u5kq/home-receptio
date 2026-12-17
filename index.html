@@ -327,7 +327,7 @@ $('restoreFile').onchange=async e=>{const file=e.target.files[0];if(!file)return
 $('logoutBtn').onclick=logout;$('logoutNav').onclick=logout;function logout(){loggedIn=false;page('visitorPage')}
 document.querySelectorAll('#adminNav [data-page]').forEach(b=>b.onclick=()=>{if(!loggedIn)return;if(b.dataset.page==='settingsPage')loadSettings();if(b.dataset.page==='qrPage')renderQrPeople();page(b.dataset.page)});
 $('saveSettings').onclick=()=>{saveSettings();alert('端末設定を保存しました。')};
-$('resetSettings').onclick=()=>{localStorage.removeItem(PREF_KEY);loadSettings();applySettings({});alert('設定を初期状態に戻しました。')};$('settingsReturn').onclick=()=>{applyWelcomeSettings();page('visitorPage');showWelcome()};const settingsHeaderBack=document.createElement('button');settingsHeaderBack.type='button';settingsHeaderBack.className='btn settings-exit-top';settingsHeaderBack.textContent='← 受付トップ';settingsHeaderBack.addEventListener('click',()=>page('visitorPage'));document.querySelector('#settingsPage .page-head').appendChild(settingsHeaderBack);
+$('resetSettings').onclick=()=>{localStorage.removeItem(PREF_KEY);loadSettings();applySettings({});applyWelcomeSettings();alert('設定を初期状態に戻しました。')};$('settingsReturn').onclick=()=>{applyWelcomeSettings();page('visitorPage');showWelcome()};const settingsHeaderBack=document.createElement('button');settingsHeaderBack.type='button';settingsHeaderBack.className='btn settings-exit-top';settingsHeaderBack.textContent='← 受付トップ';settingsHeaderBack.addEventListener('click',()=>page('visitorPage'));document.querySelector('#settingsPage .page-head').appendChild(settingsHeaderBack);
 
 
 let kioskStream=null,kioskFrame=null,kioskDetector=null,kioskLastToken='',kioskLastSeen=0,kioskBusy=false,kioskDetectPending=false;
