@@ -551,275 +551,261 @@ body.dark .kiosk-completion-ticket{background:#202c24;border-color:#52725d}
 @media(prefers-reduced-motion:reduce){.kiosk-completion{animation:none}}
 </style>
 
-<style id="layout-refinement-v4">
-/* HOME RECEPTION — layout refinement v4: consistent hierarchy, spacing and touch targets */
-:root{
- --hr-content:1320px;--hr-gutter:clamp(14px,2.4vw,30px);
- --hr-card-radius:18px;--hr-card-border:rgba(116,132,120,.18);
- --hr-shadow:0 12px 34px rgba(28,44,34,.055);
- --hr-control:48px;
-}
-html{scroll-padding-top:18px}
-body{line-height:1.55;text-rendering:optimizeLegibility}
-.app{width:min(var(--hr-content),100%);padding-inline:var(--hr-gutter)}
-.header{min-height:66px;padding-block:10px}
-.header-right{gap:8px}
-.header-right .btn,.header-right .icon-btn{min-height:40px}
-.intro{max-width:var(--hr-content);margin-inline:auto;padding-block:clamp(20px,3vw,36px)}
-.intro h1{letter-spacing:-.035em}
-.nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:9px 0;margin:0 0 22px;border-bottom:1px solid var(--hr-card-border)}
-.nav button{min-height:42px;padding:9px 13px;border-radius:11px;white-space:nowrap}
-.page{width:100%;max-width:var(--hr-content);margin-inline:auto}
-.page-head,.admin-top{align-items:center;margin-bottom:18px}
-.page-head h1,.admin-top h1{letter-spacing:-.025em}
-.panel,.stat,.insight-tile,.ops-card,.workflow-card,.control-hero,.kiosk-url-panel{
- border:1px solid var(--hr-card-border);border-radius:var(--hr-card-radius);box-shadow:var(--hr-shadow)
-}
-.panel{padding:clamp(15px,2vw,24px);margin-bottom:16px}
-.panel-title{margin-bottom:12px}
-.panel-desc{margin-top:4px}
-.stats{gap:12px;margin-block:14px 20px}
-.stat{padding:16px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
-.toolbar{gap:9px;margin-block:12px}
-.toolbar button,.toolbar .btn{min-height:42px}
-button,.btn,.icon-btn,.small-btn{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
-button:active,.btn:active{transform:translateY(1px)}
-button:disabled,.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
-input.control,select.control,textarea.control{border-radius:11px;min-height:var(--hr-control);padding:11px 13px}
-textarea.control{min-height:104px;resize:vertical}
-.field{margin-bottom:14px}
-.field label{display:block;margin-bottom:6px;font-weight:650;letter-spacing:.01em}
-.table-wrap{border:1px solid var(--hr-card-border);background:var(--panel,#fff)}
-table th{font-size:11px;letter-spacing:.04em;font-weight:700}
-table td,table th{padding:12px 13px;vertical-align:middle}
-tbody tr{transition:background-color .16s ease}
-tbody tr:hover{background:rgba(112,139,118,.055)}
-.form-actions,.admin-actions,.qr-batch-actions{display:flex;gap:9px;flex-wrap:wrap}
-.form-actions>* ,.admin-actions>*{min-height:44px}
-.qr-screen-nav,.qr-step-nav{gap:8px;align-items:stretch}
-.qr-screen-nav button,.qr-step-nav button{min-height:44px;border-radius:12px}
-.qr-workflow,.qr-work-area,.qr-management-grid{gap:16px;align-items:start}
-.kiosk-head{max-width:1050px;margin-inline:auto}
-.kiosk-grid,.kiosk-camera-grid{gap:clamp(12px,2vw,20px)}
-.kiosk-camera-card,.kiosk-manual,.kiosk-completion{border-radius:20px}
-.kiosk-viewfinder{border-radius:16px;overflow:hidden}
-.kiosk-progress{max-width:100%}
-.kiosk-manual[open]{box-shadow:var(--hr-shadow);border:1px solid var(--hr-card-border)}
-#visitorForm .field .control{min-height:var(--hr-control)}
-#visitorContinueBtn,#confirmSend{min-height:50px;font-weight:700;letter-spacing:.02em}
-#confirmPage .confirm-box,#thanksPage .center-state{width:min(680px,100%);margin-inline:auto}
-.footer{gap:12px;padding-block:18px;margin-top:26px}
-body.dark .panel,body.dark .stat,body.dark .insight-tile,body.dark .ops-card,body.dark .workflow-card,
-body.dark .control-hero,body.dark .kiosk-url-panel{border-color:rgba(190,210,195,.14);box-shadow:0 12px 34px rgba(0,0,0,.14)}
-body.dark .table-wrap{border-color:rgba(190,210,195,.16)}
-body.dark tbody tr:hover{background:rgba(180,210,185,.06)}
-@media(min-width:1100px){
- .page-head,.admin-top{margin-bottom:22px}
- .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
- .admin-insights,.ops-grid{gap:14px}
-}
-@media(max-width:900px){
- .app{padding-inline:16px}
- .header{align-items:flex-start}
- .header-right{justify-content:flex-end}
- .nav{position:relative;top:auto;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .page-head,.admin-top{align-items:flex-start}
-}
-@media(max-width:600px){
- :root{--hr-gutter:12px;--hr-control:46px}
- .app{padding-inline:12px}
- .header{gap:10px;flex-direction:column}
- .header-right{width:100%;justify-content:flex-start;gap:7px}
- .header-right .btn{flex:1 1 auto;font-size:12px;padding:9px 10px}
- .intro{padding-block:18px}
- .nav{margin-bottom:15px}
- .nav button{min-height:40px;padding:8px 11px}
- .page{padding-bottom:22px}
- .panel{padding:14px;margin-bottom:12px;border-radius:15px}
- .stats{gap:9px}
- .stat{padding:12px;min-height:88px}
- .toolbar>*{flex:1 1 100%}
- .toolbar>.control{flex-basis:100%}
- .form-actions>* ,.admin-actions>*{flex:1 1 100%;width:100%}
- .table-wrap{border-radius:12px}
- table{min-width:620px}
- #visitorForm{column-gap:9px}
- #visitorForm .field{margin-bottom:9px}
- #visitorContinueBtn,#confirmSend{width:100%;min-height:50px}
- .footer{font-size:10px}
-}
-@media(max-width:390px){
- .header-right .btn{font-size:11px;padding-inline:8px}
- .stats{gap:7px}
- .stat{padding:10px}
- #visitorForm{grid-template-columns:minmax(0,1fr)}
- #visitorForm>.field,#visitorForm>.visitor-progress,#visitorForm>.visitor-privacy-check,
- #visitorForm>#visitorContinueBtn,#visitorForm>#visitorResetBtn{grid-column:1}
-}
-@media(prefers-reduced-motion:reduce){
- button,.btn,.icon-btn,.small-btn,tbody tr{transition:none!important}
-}
+<style id="folio-device-optimization">
+/* HOME RECEPTION DEVICE OPTIMIZATION — 2026 */
+html{scroll-padding-top:12px}
+body{overflow-x:clip}
+button,input,select,textarea{touch-action:manipulation}
+@media (pointer:coarse){button,.nav button{min-height:44px}input,select,textarea{font-size:16px}}
+@media (min-width:801px) and (max-width:1100px){.app{max-width:1100px;padding-left:24px;padding-right:24px}.layout{grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:14px}.panel{padding:22px}.toolbar{grid-template-columns:minmax(180px,1.5fr) repeat(2,minmax(120px,1fr))}}
+@media (max-width:520px){.app{padding-left:12px;padding-right:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.header{gap:10px}.brand{letter-spacing:.08em}}
+
+</style>
+<style id="home-reception-device-v2">
+/* Reception tablet portrait: visitor form first, admin tools below */
+@media (min-width:521px) and (max-width:800px){.app{width:min(100% - 36px,720px)}.header{align-items:flex-start;flex-wrap:wrap}.header-right{width:100%;display:flex;flex-wrap:wrap;gap:8px}.layout{grid-template-columns:minmax(0,1fr)}.panel{padding:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.app{width:calc(100% - 24px)}.header{align-items:flex-start}.header-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.header-right>*{min-width:0}.intro h1{font-size:clamp(36px,11vw,52px)}}
+</style>
+<style>
+/* Interaction and navigation refinement */
+:root{--ease-out:cubic-bezier(.2,.75,.25,1)}
+button,.btn,.icon-btn,.nav button,.welcome-choice{transition:transform .18s var(--ease-out),background .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease}
+button:hover,.btn:hover,.nav button:hover,.welcome-choice:hover{transform:translateY(-2px);box-shadow:0 8px 24px #00000012}
+button:active,.btn:active,.nav button:active,.welcome-choice:active{transform:translateY(0) scale(.985)}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
+.page.active.page-enter{animation:pageArrive .38s var(--ease-out) both}
+@keyframes pageArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#adminNav:not(.hidden){position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;padding:10px 12px;margin:0 0 24px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(16px);box-shadow:0 8px 28px #00000008}
+#adminNav button{border:0;background:transparent;border-radius:10px;padding:11px 16px;color:var(--muted);font-weight:700;font-size:13px}
+#adminNav button.active{background:var(--ink);color:var(--paper)}
+#adminNav #logoutNav{margin-left:auto;color:#a33}
+.page-head,.admin-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
+.page-head h2,.admin-top h2{letter-spacing:-.045em}
+.panel{transition:box-shadow .2s ease,border-color .2s ease}
+.panel:focus-within{border-color:#b8b8b4}
+.field{margin-bottom:18px}
+.field label{display:block;margin-bottom:8px;font-weight:700}
+.control{min-height:48px;border-radius:12px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.form-actions .btn{min-height:48px;padding-inline:20px}
+.kiosk-head .btn{min-height:44px}
+.welcome-choice{min-height:94px}
+.welcome-choice:focus-visible{outline:3px solid #fff;outline-offset:4px}
+button:focus-visible,.btn:focus-visible,.control:focus-visible{outline:3px solid #777;outline-offset:3px}
+@media(max-width:640px){#adminNav:not(.hidden){overflow-x:auto;justify-content:flex-start;top:0;border-radius:0 0 14px 14px;margin:0 -13px 18px;padding:8px 12px;scrollbar-width:none}#adminNav button{white-space:nowrap;padding:10px 12px;font-size:12px}.page-head,.admin-top{align-items:stretch;flex-direction:column}.admin-actions{display:flex;flex-wrap:wrap;gap:8px}.admin-actions .btn{flex:1 1 auto}.form-actions .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.page.active.page-enter{animation:none}button,.btn,.nav button,.welcome-choice{transition:none}}
 </style>
 
-
-<style id="screen-composition-v5">
-/* SCREEN COMPOSITION V5 — visitor-first hierarchy across every workflow */
+<style id="home-reception-unified-layout-v6">
+/* Unified layout system — one authoritative responsive layer */
 :root{
- --screen-ink:#17231b;--screen-muted:#6d786f;--screen-line:#dfe6df;
- --screen-paper:#f7f9f6;--screen-green:#294d37;--screen-soft:#edf3ed;
- --screen-radius:22px;
+ --hr-content-width:1360px;
+ --hr-page-gutter:clamp(12px,2.2vw,28px);
+ --hr-panel-gap:clamp(12px,1.8vw,20px);
+ --hr-panel-radius:18px;
+ --hr-control-height:46px;
 }
-.page{min-width:0}
-.page.active{animation:screenFadeIn .24s ease both}
-@keyframes screenFadeIn{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
-/* 1. Visitor welcome — highest priority */
-#welcomeScreen{
- min-height: min(820px, calc(100svh - 30px));
- display:flex;flex-direction:column;justify-content:space-between;
- gap:clamp(24px,4vh,48px);
- padding:clamp(18px,3.2vw,42px) clamp(16px,5vw,70px) 18px;
- border:1px solid #dce5dc;border-radius:26px;overflow:hidden;
-}
-.welcome-topbar{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-.welcome-brand{min-width:210px}
-.welcome-top-actions{display:flex;justify-content:flex-end;flex:1 1 520px;flex-wrap:wrap;gap:10px}
-.welcome-clock-card{padding:8px 14px;border-right:1px solid #d8e1d9}
-.welcome-utility{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
-.welcome-main{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.88fr);align-items:center;gap:clamp(28px,5vw,76px)}
-.welcome-intro{max-width:580px}
-.welcome-intro h1{font-size:clamp(42px,6vw,76px);line-height:1.08;letter-spacing:-.055em;margin-block:14px 18px}
-.welcome-intro>p{font-size:clamp(14px,1.4vw,17px);line-height:1.9;max-width:40em}
-.welcome-intro-rule{width:76px;height:2px;margin:28px 0 20px}
-.welcome-intro-note{display:flex;align-items:center;gap:13px}
-.welcome-note-index{display:grid;place-items:center;width:38px;height:38px;border:1px solid #cbd8cd;border-radius:50%;font-size:11px}
-.welcome-action-panel{width:100%;padding:clamp(18px,2.6vw,30px);border:1px solid #dce5dc;border-radius:24px;background:#ffffffd9;box-shadow:0 20px 60px #263e2e0c}
-.welcome-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
-.welcome-panel-heading h2{font-size:clamp(19px,2vw,25px);margin:5px 0 0}
-.welcome-actions{display:grid;grid-template-columns:1fr;gap:11px}
-.welcome-choice{display:grid;grid-template-columns:54px minmax(0,1fr) 22px;align-items:center;gap:14px;min-height:90px;padding:15px 17px;border-radius:17px;text-align:left}
-.choice-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{overflow-x:hidden}
+.app{width:min(var(--hr-content-width),100%);max-width:var(--hr-content-width);margin-inline:auto;padding-inline:var(--hr-page-gutter)}
+.page{width:100%;min-width:0;padding-bottom:clamp(20px,3vh,36px)}
+.page>*{min-width:0}
+.header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:12px}
+.header-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.header-right>*{min-width:0}
+.intro{max-width:var(--hr-content-width);margin-inline:auto;padding-block:clamp(18px,2.6vw,30px)}
+.nav{display:flex;align-items:center;gap:7px;max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;padding:8px 0 12px}
+.nav button{flex:0 0 auto;min-height:42px;white-space:nowrap}
+.page-head,.admin-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:var(--hr-panel-gap)}
+.page-head>*,.admin-top>*{min-width:0}
+.panel{min-width:0;border-radius:var(--hr-panel-radius);padding:clamp(14px,1.8vw,22px);margin-bottom:var(--hr-panel-gap)}
+.panel-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.panel-desc{max-width:72ch;line-height:1.65}
+.field{min-width:0;margin-bottom:13px}
+.field label{display:block;margin-bottom:6px}
+.control,input.control,select.control,textarea.control{width:100%;max-width:100%;min-width:0;min-height:var(--hr-control);font:inherit}
+textarea.control{min-height:94px;resize:vertical}
+button,.btn,.icon-btn,.small-btn{max-width:100%;min-width:0;touch-action:manipulation;line-height:1.35}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(91,137,101,.5);outline-offset:2px}
+button:disabled,.btn:disabled{cursor:not-allowed;opacity:.5}
+.toolbar,.form-actions,.admin-actions,.qr-batch-actions,.print-quick-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolbar>*{min-width:0}
+.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+table{max-width:100%}
+.footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:16px}
+/* Welcome — visitor-first, balanced two-column composition */
+#welcomeScreen{width:100%;min-height:min(780px,calc(100svh - 24px));display:flex;flex-direction:column;justify-content:space-between;gap:clamp(22px,4vh,42px);padding:clamp(18px,3vw,38px) clamp(16px,4.5vw,64px) 16px;border-radius:22px;overflow:hidden}
+.welcome-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.welcome-top-actions{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex:1 1 540px;flex-wrap:wrap}
+.welcome-utility{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.welcome-main{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);align-items:center;gap:clamp(24px,4.5vw,66px);padding-block:12px}
+.welcome-intro{min-width:0;max-width:580px}
+.welcome-intro h1{font-size:clamp(40px,5.7vw,72px);line-height:1.1;letter-spacing:-.045em;margin-block:12px 16px;overflow-wrap:anywhere}
+.welcome-intro>p{max-width:42em;line-height:1.85}
+.welcome-action-panel{min-width:0;width:100%;padding:clamp(16px,2.4vw,28px);border-radius:20px}
+.welcome-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.welcome-actions{display:grid;grid-template-columns:1fr;gap:10px}
+.welcome-choice{width:100%;min-width:0;min-height:82px;display:grid;grid-template-columns:48px minmax(0,1fr) 20px;align-items:center;gap:12px;padding:13px 15px;text-align:left}
+.choice-icon{width:44px;height:44px;display:grid;place-items:center}
+.choice-icon svg{width:24px;height:24px}
 .choice-copy{min-width:0}
-.choice-copy b{display:block;font-size:15px;line-height:1.45}
-.choice-copy small{display:block;margin-top:4px;line-height:1.55;white-space:normal}
-.choice-arrow{font-size:20px;justify-self:end}
-.welcome-panel-foot{margin-top:15px;line-height:1.7}
-.welcome-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #dce5dc}
-.welcome-admin{white-space:nowrap}
-.welcome-choice:focus-visible,.welcome-admin:focus-visible,.welcome-util-btn:focus-visible{outline:3px solid #769b7d;outline-offset:3px}
-/* 2. QR and manual check-in screens */
-#visitorPage .kiosk-head{width:min(1050px,100%);margin:0 auto 16px}
-#visitorPage .kiosk-progress{width:min(760px,100%);margin:0 auto 18px}
-#visitorPage .kiosk-instruction{width:min(900px,100%);margin:0 auto 16px}
-#visitorPage .kiosk-grid{width:min(1050px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);align-items:start;gap:18px}
-#visitorPage .kiosk-camera-card,#visitorPage .kiosk-side{min-width:0;padding:clamp(14px,2vw,22px);border:1px solid var(--screen-line);border-radius:20px;background:var(--panel,#fff)}
-#visitorPage .kiosk-viewfinder{width:100%;min-height:240px;max-height:420px;aspect-ratio:4/3}
-#visitorPage .kiosk-side{display:grid;gap:12px;align-content:start}
-#visitorPage .kiosk-step{padding:13px;border:1px solid var(--screen-line);border-radius:14px}
-#visitorPage .kiosk-manual{width:min(900px,100%);margin:16px auto 0}
-#visitorPage .kiosk-manual[open]{padding:clamp(14px,2.2vw,24px)}
-#visitorPage #visitorForm{gap:0 16px}
-#visitorPage #visitorForm .field{margin-bottom:12px}
-#visitorPage #visitorForm .visitor-privacy-check{margin:10px 0 14px}
-#visitorPage #visitorForm #visitorContinueBtn{min-height:52px;border-radius:13px}
-#visitorPage .kiosk-completion{width:min(760px,100%);margin:clamp(16px,4vh,42px) auto}
-/* 3. Confirmation and completion */
-#confirmPage,#thanksPage,#loginPage{min-height:55vh;display:flex;align-items:center;justify-content:center}
-#confirmPage>.center-state,#thanksPage>.center-state,#loginPage>.center-state{width:min(720px,100%);padding:clamp(20px,4vw,38px);border-radius:24px}
-#confirmPage .confirm-box{margin:20px 0;padding:6px 18px;border-radius:16px}
-#confirmPage .confirm-row{display:grid;grid-template-columns:minmax(110px,.65fr) minmax(0,1.35fr);gap:14px;padding:13px 0;border-bottom:1px solid var(--screen-line)}
-#confirmPage .confirm-row strong{overflow-wrap:anywhere;text-align:right}
-#confirmPage .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#confirmPage .form-actions .btn{min-height:48px}
-#thanksPage .state-symbol{margin-inline:auto;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;font-size:30px}
-#thanksPage #finishBtn{min-height:50px;min-width:min(280px,100%)}
-/* 4. Admin and operational pages */
-#adminNav{display:flex;gap:7px;align-items:center;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;padding:8px 2px 12px}
-#adminNav button{flex:0 0 auto;min-height:42px;padding:9px 13px;border-radius:12px;white-space:nowrap}
-#homePage .control-hero{padding:clamp(18px,3vw,34px);overflow:hidden}
-#homePage .control-hero-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center}
-#homePage .control-launches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:22px}
-#homePage .control-launch{min-width:0;min-height:82px;padding:14px;border-radius:15px}
+.choice-copy b,.choice-copy small,.choice-copy span{display:block;overflow-wrap:anywhere}
+.choice-copy span{line-height:1.55}
+.choice-arrow{justify-self:end}
+.welcome-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.welcome-footer-meta{display:flex;align-items:center;justify-content:flex-end;gap:8px 14px;flex-wrap:wrap}
+/* QR scanner and manual reception */
+#visitorPage .kiosk-head,#visitorPage .kiosk-progress,#visitorPage .kiosk-instruction,#visitorPage .kiosk-grid{width:min(1060px,100%);margin-inline:auto}
+#visitorPage .kiosk-head{margin-bottom:14px}
+#visitorPage .kiosk-progress{margin-bottom:16px}
+#visitorPage .kiosk-instruction{margin-bottom:14px}
+#visitorPage .kiosk-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr);align-items:start;gap:var(--hr-panel-gap)}
+#visitorPage .kiosk-camera-card,#visitorPage .kiosk-side{min-width:0;padding:clamp(13px,1.8vw,20px);border-radius:18px}
+#visitorPage .kiosk-viewfinder{width:100%;min-height:220px;max-height:420px;aspect-ratio:4/3;overflow:hidden;border-radius:14px}
+#visitorPage .kiosk-viewfinder video{width:100%;height:100%;object-fit:cover}
+#visitorPage .kiosk-side{display:grid;gap:10px;align-content:start}
+#visitorPage .kiosk-step{min-width:0}
+#visitorPage .kiosk-result{min-width:0}
+#visitorPage .kiosk-manual{display:block;width:min(1060px,100%);margin:16px auto 0;scroll-margin-top:12px}
+#visitorPage .kiosk-manual[open]{padding:clamp(13px,2vw,22px);border-radius:18px}
+#visitorPage .kiosk-manual .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);gap:var(--hr-panel-gap);align-items:start;margin-top:12px!important}
+#visitorPage #visitorForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;align-items:start}
+#visitorPage #visitorForm .visitor-progress,#visitorPage #visitorForm .visitor-privacy-check,
+#visitorPage #visitorForm #visitorContinueBtn,#visitorPage #visitorForm #visitorResetBtn{grid-column:1/-1}
+#visitorPage #visitorForm .field{min-width:0;margin-bottom:10px}
+#visitorPage #visitorForm .field .control{min-width:0;width:100%;min-height:var(--hr-control)}
+#visitorPage #visitorForm .visitor-inline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+#visitorPage #visitorForm .visitor-inline .btn{white-space:nowrap}
+#visitorPage #visitorForm .purpose-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+#visitorPage #visitorForm .purpose-quick button{min-height:34px;padding:6px 9px}
+#visitorPage #visitorForm .visitor-privacy-check{display:flex;align-items:flex-start;gap:9px;margin:9px 0 13px}
+#visitorPage #visitorForm #visitorContinueBtn,#visitorPage #visitorForm #visitorResetBtn{min-height:48px}
+#visitorPage .kiosk-completion{width:min(760px,100%);margin:clamp(14px,3vh,30px) auto}
+/* Confirmation, thanks and login */
+#confirmPage,#thanksPage,#loginPage{min-height:52vh;display:flex;align-items:center;justify-content:center}
+#confirmPage>.center-state,#thanksPage>.center-state,#loginPage>.center-state{width:min(720px,100%);margin-inline:auto;padding:clamp(18px,3vw,34px);border-radius:22px}
+#confirmPage .confirm-box{margin:18px 0;padding:6px 16px;border-radius:14px}
+#confirmPage .confirm-row{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--border,#e5e9e5)}
+#confirmPage .confirm-row strong{text-align:right;overflow-wrap:anywhere}
+#confirmPage .form-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#confirmPage .form-actions .btn,#thanksPage #finishBtn{min-height:48px}
+#thanksPage .state-symbol{margin-inline:auto}
+/* Admin overview and work areas */
+#homePage .control-hero{padding:clamp(17px,2.5vw,30px)}
+#homePage .control-hero-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+#homePage .control-launches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+#homePage .control-launch{min-width:0;min-height:76px;padding:13px}
+#homePage .control-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-block:14px 22px}
 #homePage .control-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#homePage .control-tool{min-width:0}
+#adminPage .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 #adminPage .admin-top,#schedulePage .admin-top,#deliveryPage .admin-top{align-items:center}
 #adminPage .admin-actions,#schedulePage .admin-actions,#deliveryPage .admin-actions{justify-content:flex-end}
-#adminPage .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-#adminPage .admin-insights{margin-top:16px}
-#printMailPage .printmail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);align-items:start;gap:16px}
-#printMailPage .printmail-preview{position:sticky;top:16px;min-width:0}
-#globalOpsPage .ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-#settingsPage .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-#settingsPage .setting{min-width:0;padding:12px;border:1px solid var(--screen-line);border-radius:14px}
-#qrPage .qr-step-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-#qrPage .qr-step-button{min-width:0;min-height:76px;padding:12px;text-align:left;border-radius:15px}
-#qrPage .qr-work-screen .layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:16px;align-items:start}
-#schedulePage .layout,#deliveryPage .layout{display:grid;grid-template-columns:minmax(290px,.72fr) minmax(0,1.28fr);gap:16px;align-items:start}
-#schedulePage .layout>.panel,#deliveryPage .layout>.panel{min-width:0}
-#displayPage .display-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-#displayPage .display-card{min-width:0;padding:clamp(15px,2vw,24px);border-radius:20px}
+#adminPage .admin-insights{margin-top:14px}
+#printMailPage .printmail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:var(--hr-panel-gap);align-items:start}
+#printMailPage .printmail-preview{position:sticky;top:12px;min-width:0}
+#globalOpsPage .ops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--hr-panel-gap)}
+#settingsPage .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#settingsPage .setting{min-width:0}
+#qrPage .qr-step-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#qrPage .qr-step-button{min-width:0;min-height:68px;padding:10px;border-radius:14px}
+#qrPage .qr-work-screen .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.9fr);gap:var(--hr-panel-gap);align-items:start}
+#schedulePage .layout,#deliveryPage .layout{display:grid;grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr);gap:var(--hr-panel-gap);align-items:start}
+#displayPage .display-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--hr-panel-gap)}
+#displayPage .display-card{min-width:0}
 #displayPage .display-qr{max-width:100%;overflow:hidden}
-/* Responsive layouts */
-@media(max-width:900px){
- #welcomeScreen{min-height:calc(100svh - 20px)}
- .welcome-main{grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);gap:24px}
- .welcome-top-actions{flex-basis:100%;justify-content:space-between}
- #visitorPage .kiosk-grid{grid-template-columns:minmax(0,1fr) minmax(230px,.75fr)}
- #homePage .control-launches{grid-template-columns:repeat(2,minmax(0,1fr))}
- #printMailPage .printmail-layout{grid-template-columns:1fr}
- #printMailPage .printmail-preview{position:static}
- #schedulePage .layout,#deliveryPage .layout{grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr)}
+/* Tablet landscape / small laptop */
+@media(min-width:761px) and (max-width:1100px){
+ .app{padding-inline:18px}
+ #welcomeScreen{padding-inline:26px}
+ .welcome-main{gap:26px}
+ #visitorPage .kiosk-grid{grid-template-columns:minmax(0,1.1fr) minmax(230px,.9fr)}
+ #homePage .control-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:680px){
- #welcomeScreen{min-height:calc(100svh - 16px);padding:16px;gap:22px;border-radius:19px}
- .welcome-topbar{align-items:flex-start}
- .welcome-top-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
- .welcome-clock-card{grid-column:1/-1;border-right:0;border-bottom:1px solid #d8e1d9;padding:0 0 9px}
- .welcome-utility{justify-content:flex-start}
+/* Tablet portrait */
+@media(min-width:521px) and (max-width:760px){
+ .app{padding-inline:16px}
+ .header{align-items:flex-start}
+ .header-right{width:100%;justify-content:flex-start}
  .welcome-main{grid-template-columns:1fr;gap:18px}
- .welcome-intro{padding:0}
- .welcome-intro h1{font-size:clamp(38px,10vw,54px);margin:8px 0 10px}
- .welcome-intro>p{font-size:14px;line-height:1.7}
- .welcome-intro-rule{margin:15px 0 12px}
+ .welcome-intro{max-width:none}
  .welcome-intro-note{display:none}
- .welcome-action-panel{padding:16px;border-radius:18px}
- .welcome-choice{min-height:76px;grid-template-columns:44px minmax(0,1fr) 18px;padding:12px;gap:10px}
- .choice-icon{width:40px;height:40px}
- .choice-copy b{font-size:14px}
- .welcome-footer{padding-top:10px}
+ #welcomeScreen{min-height:calc(100svh - 20px);gap:20px;padding:20px}
  #visitorPage .kiosk-grid{grid-template-columns:1fr}
- #visitorPage .kiosk-viewfinder{min-height:210px;aspect-ratio:5/4}
  #visitorPage .kiosk-side{grid-template-columns:repeat(2,minmax(0,1fr))}
- #visitorPage .kiosk-side>*{min-width:0}
+ #visitorPage .kiosk-manual .layout{grid-template-columns:1fr}
+ #visitorPage .kiosk-manual .layout>.panel:nth-child(2){display:none}
+ #homePage .control-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #adminPage .stats,#homePage .control-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #printMailPage .printmail-layout,#schedulePage .layout,#deliveryPage .layout{grid-template-columns:1fr}
+ #printMailPage .printmail-preview{position:static}
+ #displayPage .display-grid{grid-template-columns:1fr}
+}
+/* Phones */
+@media(max-width:520px){
+ .app{padding-inline:12px}
+ .header{align-items:flex-start;gap:9px}
+ .header-right{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .header-right>*{width:100%;justify-content:center}
+ .intro{padding-block:16px}
+ .nav{margin-bottom:12px}
+ .page-head,.admin-top{align-items:flex-start}
+ .panel{padding:13px;margin-bottom:12px}
+ .toolbar>*{flex:1 1 100%}
+ .admin-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-actions>*{width:100%;min-width:0}
+ .welcome-main{grid-template-columns:1fr;gap:15px}
+ #welcomeScreen{min-height:calc(100svh - 12px);padding:14px;gap:16px;border-radius:17px}
+ .welcome-topbar{align-items:flex-start}
+ .welcome-top-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .welcome-clock-card{grid-column:1/-1}
+ .welcome-utility{justify-content:flex-start;gap:5px}
+ .welcome-util-btn{min-height:34px;padding:6px 8px;font-size:10px}
+ .welcome-intro h1{font-size:clamp(38px,10vw,52px);margin:7px 0 9px}
+ .welcome-intro>p{font-size:13px;line-height:1.7}
+ .welcome-intro-rule{margin:13px 0}
+ .welcome-intro-note{display:none}
+ .welcome-action-panel{padding:14px;border-radius:16px}
+ .welcome-choice{min-height:70px;grid-template-columns:40px minmax(0,1fr) 18px;padding:10px;gap:9px}
+ .choice-icon{width:38px;height:38px}
+ .choice-copy b{font-size:13px}
+ .choice-copy span{font-size:11px}
+ .welcome-footer{align-items:flex-start}
+ .welcome-footer-meta{justify-content:flex-start}
+ #visitorPage .kiosk-head{display:grid;grid-template-columns:1fr auto;gap:8px}
+ #visitorPage .kiosk-head>div:nth-child(2){grid-column:1/-1;grid-row:1}
+ #visitorPage .kiosk-grid{grid-template-columns:1fr}
+ #visitorPage .kiosk-viewfinder{min-height:200px;aspect-ratio:5/4}
+ #visitorPage .kiosk-side{grid-template-columns:1fr}
+ #visitorPage .kiosk-manual .layout{grid-template-columns:1fr}
+ #visitorPage .kiosk-manual .layout>.panel:nth-child(2){display:none}
  #visitorPage #visitorForm{grid-template-columns:1fr}
- #visitorPage #visitorForm>*{grid-column:1!important}
+ #visitorPage #visitorForm>*{grid-column:1}
+ #visitorPage #visitorForm .field{margin-bottom:8px}
+ #visitorPage #visitorForm .field label{font-size:12px}
+ #visitorPage #visitorForm .visitor-privacy-check{font-size:12px}
+ #confirmPage,#thanksPage,#loginPage{min-height:0}
+ #confirmPage>.center-state,#thanksPage>.center-state,#loginPage>.center-state{padding:17px 13px}
  #confirmPage .confirm-row{grid-template-columns:1fr;gap:4px}
  #confirmPage .confirm-row strong{text-align:left}
  #confirmPage .form-actions{grid-template-columns:1fr}
  #homePage .control-hero-row{grid-template-columns:1fr}
  #homePage .control-launches,#homePage .control-tools{grid-template-columns:1fr}
- #adminPage .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- #adminPage .admin-actions{justify-content:stretch}
- #adminPage .admin-actions>*{flex:1 1 calc(50% - 8px)}
- #globalOpsPage .ops-grid{grid-template-columns:1fr}
- #settingsPage .settings-grid{grid-template-columns:1fr}
+ #homePage .control-stats,#adminPage .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #globalOpsPage .ops-grid,#settingsPage .settings-grid{grid-template-columns:1fr}
  #qrPage .qr-step-nav{grid-template-columns:1fr}
- #qrPage .qr-step-button{min-height:58px}
- #qrPage .qr-work-screen .layout{grid-template-columns:1fr}
- #schedulePage .layout,#deliveryPage .layout{grid-template-columns:1fr}
+ #qrPage .qr-step-button{min-height:54px}
+ #qrPage .qr-work-screen .layout,#schedulePage .layout,#deliveryPage .layout{grid-template-columns:1fr}
+ #printMailPage .printmail-layout{grid-template-columns:1fr}
+ #printMailPage .printmail-preview{position:static}
  #displayPage .display-grid{grid-template-columns:1fr}
-}
-@media(max-width:390px){
- .welcome-utility{grid-template-columns:repeat(2,minmax(0,1fr))}
- .welcome-util-btn{font-size:10px;padding:7px 6px}
- .welcome-admin{font-size:11px;padding:8px}
- #visitorPage .kiosk-side{grid-template-columns:1fr}
- #confirmPage>.center-state,#thanksPage>.center-state,#loginPage>.center-state{padding:18px 13px}
+ .footer{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){
- .page.active{animation:none}
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 </style>
-
 </head>
 <body>
 <main class="app">
@@ -1373,51 +1359,6 @@ $('settingsReturn').onclick=()=>page(loggedIn?'adminPage':'visitorPage');
 const startupMode=new URLSearchParams(location.search).get('mode');const initialPage=startupMode==='kiosk'?'visitorPage':startupMode==='display'?'displayPage':'homePage';page(initialPage);
 </script>
 <div class="folio-policy-entry"><a href="https://u5kq.github.io/folio.jp/policy.html#reception" target="_blank" rel="noopener noreferrer">folio 利用ポリシー・プライバシー ↗</a></div>
-<style id="folio-device-optimization">
-/* HOME RECEPTION DEVICE OPTIMIZATION — 2026 */
-html{scroll-padding-top:12px}
-body{overflow-x:clip}
-button,input,select,textarea{touch-action:manipulation}
-@media (pointer:coarse){button,.nav button{min-height:44px}input,select,textarea{font-size:16px}}
-@media (min-width:801px) and (max-width:1100px){.app{max-width:1100px;padding-left:24px;padding-right:24px}.layout{grid-template-columns:minmax(0,1.1fr) minmax(270px,.9fr);gap:14px}.panel{padding:22px}.toolbar{grid-template-columns:minmax(180px,1.5fr) repeat(2,minmax(120px,1fr))}}
-@media (max-width:520px){.app{padding-left:12px;padding-right:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.header{gap:10px}.brand{letter-spacing:.08em}}
-
-</style>
-
-<style id="home-reception-device-v2">
-/* Reception tablet portrait: visitor form first, admin tools below */
-@media (min-width:521px) and (max-width:800px){.app{width:min(100% - 36px,720px)}.header{align-items:flex-start;flex-wrap:wrap}.header-right{width:100%;display:flex;flex-wrap:wrap;gap:8px}.layout{grid-template-columns:minmax(0,1fr)}.panel{padding:22px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.app{width:calc(100% - 24px)}.header{align-items:flex-start}.header-right{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.header-right>*{min-width:0}.intro h1{font-size:clamp(36px,11vw,52px)}}
-</style>
-<style>
-/* Interaction and navigation refinement */
-:root{--ease-out:cubic-bezier(.2,.75,.25,1)}
-button,.btn,.icon-btn,.nav button,.welcome-choice{transition:transform .18s var(--ease-out),background .18s ease,border-color .18s ease,box-shadow .18s ease,color .18s ease}
-button:hover,.btn:hover,.nav button:hover,.welcome-choice:hover{transform:translateY(-2px);box-shadow:0 8px 24px #00000012}
-button:active,.btn:active,.nav button:active,.welcome-choice:active{transform:translateY(0) scale(.985)}
-button:disabled{opacity:.48;cursor:not-allowed;transform:none;box-shadow:none}
-.page.active.page-enter{animation:pageArrive .38s var(--ease-out) both}
-@keyframes pageArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-#adminNav:not(.hidden){position:sticky;top:0;z-index:30;display:flex;gap:8px;align-items:center;padding:10px 12px;margin:0 0 24px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(16px);box-shadow:0 8px 28px #00000008}
-#adminNav button{border:0;background:transparent;border-radius:10px;padding:11px 16px;color:var(--muted);font-weight:700;font-size:13px}
-#adminNav button.active{background:var(--ink);color:var(--paper)}
-#adminNav #logoutNav{margin-left:auto;color:#a33}
-.page-head,.admin-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
-.page-head h2,.admin-top h2{letter-spacing:-.045em}
-.panel{transition:box-shadow .2s ease,border-color .2s ease}
-.panel:focus-within{border-color:#b8b8b4}
-.field{margin-bottom:18px}
-.field label{display:block;margin-bottom:8px;font-weight:700}
-.control{min-height:48px;border-radius:12px}
-.form-actions{display:flex;gap:10px;flex-wrap:wrap}
-.form-actions .btn{min-height:48px;padding-inline:20px}
-.kiosk-head .btn{min-height:44px}
-.welcome-choice{min-height:94px}
-.welcome-choice:focus-visible{outline:3px solid #fff;outline-offset:4px}
-button:focus-visible,.btn:focus-visible,.control:focus-visible{outline:3px solid #777;outline-offset:3px}
-@media(max-width:640px){#adminNav:not(.hidden){overflow-x:auto;justify-content:flex-start;top:0;border-radius:0 0 14px 14px;margin:0 -13px 18px;padding:8px 12px;scrollbar-width:none}#adminNav button{white-space:nowrap;padding:10px 12px;font-size:12px}.page-head,.admin-top{align-items:stretch;flex-direction:column}.admin-actions{display:flex;flex-wrap:wrap;gap:8px}.admin-actions .btn{flex:1 1 auto}.form-actions .btn{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){.page.active.page-enter{animation:none}button,.btn,.nav button,.welcome-choice{transition:none}}
-</style>
 <script>
 (()=>{
  const $d=id=>document.getElementById(id);
@@ -1513,456 +1454,5 @@ button:focus-visible,.btn:focus-visible,.control:focus-visible{outline:3px solid
 })();
 </script>
 
-<style id="responsive-one-screen-layout">
-/* Responsive one-screen reception layout: Mac / iPad / iPhone */
-:root{--control-height:46px}
-html,body{max-width:100%;overflow-x:hidden}
-.app,.page,.panel,.layout,.kiosk-manual{min-width:0}
-button,.btn,.icon-btn,.small-btn{min-width:0;white-space:normal;line-height:1.35}
-.header-right,.admin-actions,.form-actions,.qr-batch-actions,.qr-person-actions{align-items:stretch}
-.header-right .btn,.admin-actions .btn,.form-actions .btn{display:inline-flex;align-items:center;justify-content:center}
-.control{min-width:0;min-height:var(--control-height);padding:10px 12px}
-textarea.control{min-height:76px}
-.kiosk-manual{scroll-margin-top:10px}
-.kiosk-manual[open]{padding:clamp(12px,2vw,22px)}
-.kiosk-manual .manual-flow-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.kiosk-manual .manual-flow-head h2{margin:4px 0;font-size:clamp(18px,2vw,23px)}
-.kiosk-manual .layout{display:block!important;max-width:980px;margin:12px auto 0!important}
-.kiosk-manual .layout>.panel:first-child{padding:clamp(14px,2vw,24px)}
-.kiosk-manual .layout>.panel:nth-child(2){display:none!important}
-#visitorForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;row-gap:0;align-items:start}
-#visitorForm>.visitor-progress,
-#visitorForm>.visitor-privacy-check,
-#visitorForm>#visitorContinueBtn,
-#visitorForm>#visitorResetBtn{grid-column:1/-1}
-#visitorForm .field{min-width:0;margin-bottom:11px}
-#visitorForm .field label{font-size:11px;margin-bottom:5px}
-#visitorForm .field .control{width:100%;min-width:0}
-#visitorForm .field:has(#purpose),
-#visitorForm .field:has(#memo){grid-column:1/-1}
-#visitorForm .visitor-inline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-#visitorForm .visitor-inline .btn{min-width:74px}
-#visitorForm .purpose-quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
-#visitorForm .purpose-quick button{flex:1 1 90px;min-height:36px;padding:7px 9px}
-#visitorForm .visitor-privacy-check{margin:3px 0 10px}
-#visitorForm>#visitorContinueBtn,#visitorForm>#visitorResetBtn{min-height:46px;margin-top:7px}
-#visitorForm>#visitorResetBtn{margin-top:0}
-.visitor-progress{margin-bottom:12px}
-.visitor-progress>div{height:5px}
-.qr-batch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.qr-batch-actions .btn:first-child{grid-column:1/-1}
-.qr-work-screen .form-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.qr-work-screen .form-actions .btn{width:100%;justify-content:center}
-.qr-work-screen .qr-scan-layout{align-items:start}
-#displayPage .display-grid{align-items:start}
-#displayPage .display-card button{max-width:100%}
-@media (min-width:1000px){
- .kiosk-manual .layout>.panel:first-child{padding:24px 30px}
- #visitorForm{column-gap:20px}
- #visitorForm .field{margin-bottom:13px}
-}
-@media (min-width:561px) and (max-width:900px){
- .app{padding-left:18px;padding-right:18px}
- .header{height:auto;min-height:58px;flex-wrap:wrap;padding:8px 0}
- .header-right{display:flex;flex-wrap:wrap}
- .kiosk-manual .manual-flow-head{align-items:center}
- #visitorForm{column-gap:12px}
- .form-actions .btn{flex:1 1 0}
-}
-@media (max-width:560px){
- .app{width:100%;padding:8px 10px 22px}
- .header{height:auto;min-height:52px;gap:8px;padding:5px 0 10px;align-items:center}
- .header-right{display:flex;flex-wrap:wrap;gap:6px}
- .header-right .btn{min-height:40px;padding:8px 10px;font-size:10px}
- .kiosk-manual{margin-top:12px;padding:12px!important;border-radius:14px}
- .kiosk-manual .manual-flow-head{align-items:flex-start}
- .kiosk-manual .manual-flow-head .btn{min-height:40px;padding:8px 11px}
- .kiosk-manual .layout>.panel:first-child{padding:13px;border-radius:14px}
- #visitorForm{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9px}
- #visitorForm .field{margin-bottom:9px}
- #visitorForm .field label{font-size:10px}
- #visitorForm .control{min-height:43px;padding:9px 10px;border-radius:10px;font-size:16px}
- #visitorForm .field:has(#purpose),
- #visitorForm .field:has(#memo){grid-column:1/-1}
- #visitorForm #memo{min-height:58px}
- #visitorForm .visitor-field-help{font-size:9px;line-height:1.35}
- #visitorForm .visitor-counter{font-size:9px}
- #visitorForm .purpose-quick{gap:5px}
- #visitorForm .purpose-quick button{flex:1 1 27%;min-height:34px;font-size:10px;padding:6px 5px}
- #visitorForm .visitor-privacy-check{font-size:10px;line-height:1.5}
- #visitorForm>#visitorContinueBtn,#visitorForm>#visitorResetBtn{min-height:44px;font-size:12px}
- .qr-batch-actions{grid-template-columns:1fr}
- .qr-batch-actions .btn:first-child{grid-column:auto}
- .qr-work-screen .form-actions{grid-template-columns:1fr 1fr}
- .qr-work-screen .form-actions .btn{min-height:43px;padding:9px}
- .qr-screen-nav{gap:5px}
- .qr-screen-nav button{min-width:0;flex:1 1 0;padding:9px 7px}
- .admin-actions .btn{min-height:42px}
- .page-head,.admin-top{gap:10px}
-}
-@media (max-height:740px) and (min-width:561px){
- .kiosk-manual[open]{padding:12px}
- .kiosk-manual .layout>.panel:first-child{padding:14px 18px}
- #visitorForm .field{margin-bottom:7px}
- #visitorForm .control{min-height:41px}
- #visitorForm #memo{min-height:54px}
- .visitor-progress{margin-bottom:8px}
-}
-@media (max-height:700px) and (max-width:560px){
- .kiosk-manual[open]{padding:9px!important}
- .kiosk-manual .layout>.panel:first-child{padding:10px}
- #visitorForm .field{margin-bottom:6px}
- #visitorForm .control{min-height:39px}
- #visitorForm #memo{min-height:48px}
- #visitorForm .visitor-progress{margin-bottom:6px}
-}
-@media(prefers-reduced-motion:reduce){#visitorForm *, .kiosk-manual *{scroll-behavior:auto!important;transition:none!important}}
-</style>
-
-
-<style id="layout-design-system-v2">
-/* HOME RECEPTION — layout hierarchy and device-specific composition */
-:root{--hr-radius-xl:26px;--hr-radius-lg:18px;--hr-gap:clamp(12px,2vw,24px)}
-.page{width:100%;min-width:0}
-.page>.panel,.page>.admin-top,.page>.stats,.page>.layout{min-width:0}
-.page.active{animation:hrPageIn .22s ease-out both}
-@keyframes hrPageIn{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-/* Welcome: clear split between greeting and the two choices */
-#welcomeScreen{min-width:0}
-.welcome-topbar{gap:18px;align-items:center}
-.welcome-top-actions{min-width:0;gap:12px}
-.welcome-main{width:min(1180px,100%);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.88fr);gap:clamp(28px,6vw,88px);align-items:center;padding:clamp(30px,6vh,76px) clamp(14px,3vw,36px)}
-.welcome-intro{min-width:0;max-width:560px}
-.welcome-intro h1{font-size:clamp(42px,6vw,76px);line-height:1.06;letter-spacing:-.065em}
-.welcome-intro>p{max-width:40em;line-height:1.9}
-.welcome-action-panel{min-width:0;width:100%;padding:clamp(18px,2.4vw,30px);border-radius:var(--hr-radius-xl)}
-.welcome-actions{display:grid;gap:12px}
-.welcome-choice{width:100%;min-height:104px;display:grid;grid-template-columns:48px minmax(0,1fr) 22px;align-items:center;gap:14px;text-align:left;padding:18px}
-.choice-copy{min-width:0;display:grid;gap:5px}
-.choice-copy b{font-size:clamp(16px,1.5vw,19px)}
-.choice-copy>span{line-height:1.55;overflow-wrap:anywhere}
-.welcome-panel-foot{margin-top:18px}
-.welcome-footer{width:min(1180px,100%);margin-inline:auto}
-/* QR kiosk: camera remains primary, instructions remain secondary */
-body.kiosk-mode .kiosk-head{align-items:center}
-body.kiosk-mode .kiosk-grid{grid-template-columns:minmax(0,1.5fr) minmax(260px,.72fr);align-items:stretch}
-.kiosk-camera-card,.kiosk-side{min-width:0}
-.kiosk-side{display:flex;flex-direction:column;gap:10px}
-.kiosk-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
-.kiosk-step p{line-height:1.55}
-.kiosk-result{margin-top:auto}
-.kiosk-viewfinder{min-height:250px;height:min(48dvh,510px);max-height:none;aspect-ratio:auto}
-.kiosk-camera-footer{gap:10px;flex-wrap:wrap}
-.kiosk-camera-footer #kioskHint{flex:1;min-width:150px}
-/* Manual entry: form fields in a predictable reading order */
-.kiosk-manual[open]{max-width:1120px;margin:20px auto 0;border-radius:var(--hr-radius-lg)}
-.kiosk-manual .layout{max-width:100%}
-.kiosk-manual .layout>.panel:first-child{border-radius:var(--hr-radius-lg)}
-#visitorForm .visitor-progress{margin-bottom:12px}
-#visitorForm .field{align-self:start}
-#visitorForm .field label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-#visitorForm .field label small{margin-left:auto}
-#visitorForm .visitor-field-help{display:block;line-height:1.45;margin-top:5px}
-#visitorForm .purpose-quick{display:flex;gap:7px;flex-wrap:wrap}
-#visitorForm .purpose-quick button{min-height:38px;padding:7px 11px}
-#visitorForm .visitor-privacy-check{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px}
-#visitorForm .visitor-privacy-check input{flex:0 0 auto;margin-top:3px}
-#visitorForm #visitorContinueBtn{min-height:52px}
-#visitorForm #visitorResetBtn{min-height:42px}
-/* Confirmation and completion are focused, centered steps */
-#confirmPage,#thanksPage{width:min(820px,100%);margin-inline:auto}
-#confirmPage>.panel,#thanksPage>.panel{border-radius:var(--hr-radius-xl);padding:clamp(20px,4vw,42px)}
-#confirmPage .confirm-box{max-width:620px;margin:22px auto}
-#confirmPage .confirm-row{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:16px;align-items:start;padding:13px 4px}
-#confirmPage .confirm-row strong{overflow-wrap:anywhere;text-align:right}
-#confirmPage .form-actions{display:flex;gap:10px;flex-wrap:wrap}
-#confirmPage .form-actions .btn{min-height:48px}
-#thanksPage .state-symbol{margin-inline:auto}
-#thanksPage #finishBtn{min-width:min(280px,100%);min-height:50px;margin-top:12px}
-/* Admin header and action groups should wrap without collisions */
-.admin-top{gap:16px;align-items:center}
-.admin-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.admin-actions .btn{min-height:42px}
-@media(min-width:1200px){
- .welcome-main{min-height:min(690px,calc(100dvh - 170px))}
-}
-@media(max-width:900px){
- .welcome-topbar{align-items:flex-start;flex-wrap:wrap}
- .welcome-top-actions{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
- .welcome-utility{display:flex;justify-content:flex-end;flex-wrap:wrap}
- .welcome-main{grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);gap:24px;padding-block:28px}
- .welcome-intro h1{font-size:clamp(38px,6vw,58px)}
- body.kiosk-mode .kiosk-grid{grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);gap:14px}
- .kiosk-viewfinder{height:min(42dvh,390px);min-height:220px}
- .kiosk-side .kiosk-step{padding:10px}
-}
-@media(max-width:680px){
- .welcome-topbar{padding:12px 14px}
- .welcome-top-actions{grid-template-columns:1fr;gap:9px}
- .welcome-clock-card{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
- .welcome-utility{justify-content:flex-start;gap:6px}
- .welcome-admin{justify-self:start}
- .welcome-main{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:28px 14px 24px}
- .welcome-intro{max-width:none}
- .welcome-intro h1{font-size:clamp(38px,11vw,54px)}
- .welcome-intro-rule,.welcome-intro-note{display:none}
- .welcome-action-panel{padding:17px;border-radius:20px}
- .welcome-choice{min-height:84px;grid-template-columns:40px minmax(0,1fr) 18px;padding:13px;gap:10px}
- .welcome-footer{padding:12px 14px}
- body.kiosk-mode .app{padding:10px 12px 18px}
- body.kiosk-mode .header{height:auto;min-height:48px}
- body.kiosk-mode .kiosk-head{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0 14px}
- body.kiosk-mode .kiosk-head>div:nth-child(2){grid-column:1/-1;grid-row:1}
- body.kiosk-mode .kiosk-head>#backWelcome{grid-column:1;grid-row:2;justify-self:start}
- body.kiosk-mode .kiosk-live{grid-column:2;grid-row:2;padding:8px 10px}
- .kiosk-progress{gap:5px;margin-bottom:12px}
- .kiosk-progress-step{min-width:0}
- .kiosk-progress-step small{display:none}
- .kiosk-instruction{padding:12px;margin-bottom:12px}
- body.kiosk-mode .kiosk-grid{display:flex;flex-direction:column;gap:12px}
- .kiosk-camera-card{padding:12px;border-radius:18px}
- .kiosk-viewfinder{height:clamp(190px,48vw,300px);min-height:190px;border-radius:14px}
- .kiosk-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
- .kiosk-side .kiosk-step{padding:10px;gap:8px}
- .kiosk-side .kiosk-step p{font-size:11px}
- .kiosk-result,.kiosk-security{grid-column:1/-1}
- .kiosk-manual[open]{margin-top:14px;padding:12px}
- .kiosk-manual .manual-flow-head{align-items:flex-start}
- .kiosk-manual .manual-flow-head .btn{width:100%}
- #visitorForm{grid-template-columns:minmax(0,1fr);row-gap:0}
- #visitorForm>.visitor-progress,#visitorForm>.visitor-privacy-check,#visitorForm>#visitorContinueBtn,#visitorForm>#visitorResetBtn{grid-column:1}
- #visitorForm .field:has(#purpose),#visitorForm .field:has(#memo){grid-column:1}
- #visitorForm .purpose-quick button{flex:1 1 calc(50% - 7px)}
- #confirmPage .confirm-row{grid-template-columns:1fr;gap:5px}
- #confirmPage .confirm-row strong{text-align:left}
- #confirmPage .form-actions{display:grid;grid-template-columns:1fr;width:100%}
- .admin-top{align-items:stretch}
- .admin-actions{justify-content:stretch}
- .admin-actions .btn{flex:1 1 calc(50% - 8px)}
-}
-@media(max-width:380px){
- .welcome-util-btn{font-size:10px;padding:7px 8px}
- .kiosk-side{grid-template-columns:1fr}
- .kiosk-side .kiosk-step{display:none}
- .kiosk-result,.kiosk-security{grid-column:1}
- .kiosk-viewfinder{height:190px}
-}
-@media(max-height:760px) and (min-width:681px){
- .welcome-main{padding-block:18px}
- .welcome-intro h1{font-size:clamp(36px,4vw,56px)}
- .welcome-choice{min-height:82px}
- .kiosk-viewfinder{height:min(38dvh,330px);min-height:190px}
- .kiosk-head{margin:6px 0 12px}
- .kiosk-progress{margin-bottom:10px}
-}
-@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
-</style>
-
-<style id="layout-design-system-v3">
-/* HOME RECEPTION — final spacing, alignment and responsive consistency */
-:root{--hr-space:clamp(12px,1.8vw,22px)}
-*,*::before,*::after{box-sizing:border-box}
-body{overflow-x:hidden}
-.app{width:min(1440px,100%);margin-inline:auto}
-.header{gap:14px;align-items:center}
-.header-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.page{padding-bottom:clamp(22px,4vh,44px)}
-.page-head,.admin-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:var(--hr-space)}
-.page-head>*,.admin-top>*{min-width:0}
-.page-head h1,.admin-top h1{line-height:1.15;overflow-wrap:anywhere}
-.panel{min-width:0;border-radius:18px}
-.panel-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.panel-desc{max-width:72ch;line-height:1.7}
-button,.btn,input,select,textarea{font:inherit}
-button,.btn{max-width:100%;overflow-wrap:anywhere;touch-action:manipulation}
-button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(95,145,220,.55);outline-offset:2px}
-input,select,textarea{max-width:100%}
-.field{min-width:0}
-.field .control{width:100%}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.stat,.insight-tile,.ops-card,.workflow-card{min-width:0}
-.stat strong,.insight-tile strong,.ops-number{overflow-wrap:anywhere}
-.admin-insights,.weekly-bars,.toolbar,.print-options,.settings-grid,.device-check-grid,.ops-grid{min-width:0}
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.toolbar>.control{flex:1 1 180px;min-width:0}
-.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;border-radius:14px}
-table{width:100%;border-collapse:collapse}
-.qr-status,.qr-workflow-intro,.qr-work-screen{min-width:0}
-.qr-step-nav,.qr-screen-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.qr-step-button,.qr-screen-nav button{min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
-.qr-work-screen>.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr);gap:var(--hr-space);align-items:start}
-.qr-work-screen>.layout>.panel{min-width:0}
-.printmail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:var(--hr-space);align-items:start}
-.printmail-layout>*{min-width:0}
-.settings-section-label{margin:24px 0 12px}
-.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.settings-grid>.setting{min-width:0}
-.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.form-actions>.btn{flex:1 1 150px}
-#displayPage .display-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--hr-space)}
-#displayPage .display-card{min-width:0}
-#kioskCompletion{max-width:760px;margin:clamp(18px,5vh,48px) auto;padding:clamp(22px,5vw,48px);border-radius:24px;text-align:center}
-.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-@media(max-width:900px){
- .app{padding-inline:16px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .printmail-layout{grid-template-columns:1fr}
- .qr-work-screen>.layout{grid-template-columns:minmax(0,1fr) minmax(220px,.72fr)}
- .settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:680px){
- .app{padding-inline:12px}
- .header{align-items:flex-start}
- .header-right{justify-content:flex-start}
- .page-head,.admin-top{align-items:stretch;flex-direction:column}
- .page-head .btn,.admin-top>.btn{align-self:flex-start}
- .panel{border-radius:15px}
- .stats{gap:8px}
- .stat{padding:12px}
- .toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .toolbar>.control{grid-column:1/-1;width:100%}
- .qr-step-nav,.qr-screen-nav{gap:6px}
- .qr-step-button,.qr-screen-nav button{padding:9px 6px;font-size:12px;line-height:1.35}
- .qr-work-screen>.layout{display:flex;flex-direction:column}
- .qr-work-screen>.layout>.panel{width:100%}
- .settings-grid{grid-template-columns:1fr}
- #displayPage .display-grid{grid-template-columns:1fr}
- .form-actions{display:grid;grid-template-columns:1fr;width:100%}
- .form-actions>.btn{width:100%}
- .footer{align-items:flex-start;flex-direction:column}
-}
-@media(max-width:380px){
- .app{padding-inline:9px}
- .stats{grid-template-columns:1fr 1fr}
- .stat{padding:10px}
- .qr-step-button,.qr-screen-nav button{font-size:10px;padding:8px 4px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-</style>
-<style id="reception-flow-motion-v1">
-/* Reception flow: calm, directional transitions with reduced-motion support */
-.reception-flow-exit{opacity:.82;transform:translateY(5px);transition:opacity 130ms ease,transform 130ms ease}
-.reception-flow-enter{animation:receptionFlowEnter 340ms cubic-bezier(.2,.75,.25,1) both}
-@keyframes receptionFlowEnter{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-.page-enter{animation:pageEnter 300ms cubic-bezier(.2,.75,.25,1) both}
-::view-transition-old(root){animation:hrViewOld 170ms ease both}
-::view-transition-new(root){animation:hrViewNew 260ms cubic-bezier(.2,.75,.25,1) both}
-@keyframes hrViewOld{to{opacity:0;transform:translateY(-5px)}}
-@keyframes hrViewNew{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.welcome-choice,.kiosk-camera-card,.kiosk-completion,.confirm-box,.center-state{transition:box-shadow 220ms ease,border-color 220ms ease,transform 220ms ease}
-.welcome-choice:focus-visible{transform:translateY(-2px)}
-.kiosk-completion:not([hidden]){animation:receptionFlowEnter 360ms cubic-bezier(.2,.75,.25,1) both}
-#confirmPage.active .confirm-box,#thanksPage.active .center-state{animation:receptionFlowEnter 340ms cubic-bezier(.2,.75,.25,1) both}
-@media(prefers-reduced-motion:reduce){
- .reception-flow-exit,.reception-flow-enter,.page-enter,#confirmPage.active .confirm-box,#thanksPage.active .center-state,.kiosk-completion:not([hidden]){animation:none!important;transition:none!important;transform:none!important;filter:none!important}
- ::view-transition-old(root),::view-transition-new(root){animation:none!important}
-}
-</style>
-<style id="welcome-experience-polish-v2">
-/* Welcome experience — stronger hierarchy, calm editorial layout, tactile choices */
-#welcomeScreen{min-height:100svh;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,5vh,58px);padding:clamp(22px,3.2vw,48px) clamp(20px,5.4vw,78px) clamp(18px,2.5vw,30px);background:radial-gradient(ellipse at 82% 42%,#e7eee8 0%,#f3f6f2 36%,#f7f8f6 72%);position:relative;isolation:isolate}
-#welcomeScreen:before{content:"";position:absolute;z-index:-1;width:min(48vw,620px);aspect-ratio:1;border:1px solid #9eafa333;border-radius:50%;right:-12vw;top:18%;box-shadow:0 0 0 44px #aab9ad12,0 0 0 88px #aab9ad0c;pointer-events:none}
-#welcomeScreen:after{content:"";position:absolute;z-index:-1;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#274b36 0%,#7e9b85 52%,transparent 100%);opacity:.75}
-.welcome-topbar{width:100%;align-items:center;padding-bottom:clamp(14px,2vh,22px);border-bottom:1px solid #d6dfd8}
-.welcome-brand{flex:0 0 auto;font-size:11px;letter-spacing:.18em}
-.welcome-brand .mark{width:42px;height:42px;border-radius:12px;box-shadow:0 5px 16px #203d2d20}
-.welcome-top-actions{align-items:center;gap:10px}
-.welcome-clock-card{min-width:128px;padding-right:16px}
-.welcome-utility{gap:5px}
-.welcome-util-btn{min-height:34px;padding:7px 9px;border-color:#d2dcd4;background:#ffffffa6;font-size:9px}
-.welcome-util-btn:hover,.welcome-admin:hover{transform:translateY(-1px)}
-.welcome-admin{min-height:36px}
-.welcome-main{width:min(1160px,100%);grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:clamp(34px,6vw,92px);padding:clamp(10px,2vh,24px) 0;flex:1}
-.welcome-intro{max-width:590px;padding:clamp(8px,2vw,22px) 0}
-.welcome-kicker{font-size:9px;letter-spacing:.22em}
-.welcome-intro h1{font-size:clamp(54px,7.5vw,96px);line-height:1.02;letter-spacing:-.085em;margin:24px 0 22px}
-.welcome-intro>p{max-width:390px;font-size:clamp(14px,1.35vw,17px);line-height:2}
-.welcome-intro-rule{max-width:340px;margin:clamp(26px,4vh,44px) 0 20px;background:linear-gradient(90deg,#9bad9f,#d5ded7)}
-.welcome-intro-note{gap:16px}
-.welcome-note-index{width:34px;height:34px;border:1px solid #cbd8ce;border-radius:50%;display:grid;place-items:center;color:#385c43}
-.welcome-intro-note b{font-size:12px;letter-spacing:.02em}
-.welcome-intro-note small{font-size:10px}
-.welcome-action-panel{padding:clamp(22px,2.8vw,34px);border-radius:20px;border-color:#d7e1d9;box-shadow:0 28px 70px #243d2d12,0 3px 10px #243d2d06;position:relative;overflow:hidden}
-.welcome-action-panel:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#203d2d 0%,#91aa98 65%,#e4ebe5 100%)}
-.welcome-panel-heading{align-items:flex-end;margin-bottom:22px}
-.welcome-panel-heading>div>span{letter-spacing:.2em}
-.welcome-panel-heading h2{font-size:22px;letter-spacing:-.05em}
-.welcome-panel-mark{padding:6px 9px;border:1px solid #e1e8e2;border-radius:7px;font-variant-numeric:tabular-nums}
-.welcome-actions{gap:11px}
-.welcome-choice{min-height:108px;padding:17px 18px;border-radius:14px;grid-template-columns:50px minmax(0,1fr) 22px;gap:15px;box-shadow:0 2px 6px #1c382208}
-.welcome-choice.primary{box-shadow:0 8px 20px #203d2d18}
-.welcome-choice.primary:hover{background:#294b36}
-.choice-icon{width:48px;height:48px;border-radius:13px}
-.choice-copy small{font-size:8px;letter-spacing:.19em}
-.choice-copy b{font-size:16px}
-.choice-copy>span{font-size:10px;line-height:1.65}
-.choice-arrow{width:25px;height:25px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;font-size:13px}
-.welcome-choice:hover .choice-arrow{transform:translate(2px,-2px)}
-.welcome-panel-foot{padding-top:15px;margin-top:16px;font-size:8px;letter-spacing:.11em}
-.welcome-footer{width:100%;padding-top:14px;border-color:#d5ded7}
-.welcome-footer-brand{letter-spacing:.17em}
-.welcome-footer-meta{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
-@media(max-width:900px){
- #welcomeScreen{gap:28px;padding:22px 26px}
- .welcome-topbar{align-items:flex-start}
- .welcome-top-actions{max-width:64%}
- .welcome-main{grid-template-columns:minmax(0,1fr);max-width:650px;gap:28px;padding:12px 0}
- .welcome-intro{max-width:100%;padding:8px 0 0}
- .welcome-intro h1{font-size:clamp(48px,9vw,72px);margin:14px 0}
- .welcome-intro-rule{margin:20px 0 14px}
- .welcome-action-panel{width:100%}
-}
-@media(max-width:620px){
- #welcomeScreen{min-height:100svh;padding:17px 16px 15px;gap:22px}
- #welcomeScreen:before{width:90vw;right:-48vw;top:24%}
- #welcomeScreen:after{width:3px}
- .welcome-topbar{display:flex;flex-direction:column;gap:14px;padding-bottom:13px}
- .welcome-brand{font-size:10px}
- .welcome-brand .mark{width:36px;height:36px}
- .welcome-top-actions{width:100%;max-width:none;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:9px}
- .welcome-clock-card{min-width:0;padding-right:12px;grid-row:1/3}
- .welcome-clock-card b{font-size:22px}
- .welcome-utility{justify-content:flex-start;gap:5px}
- .welcome-util-btn{font-size:9px;min-height:32px;padding:6px 8px}
- .welcome-admin{justify-self:start;min-height:32px;padding:6px 10px}
- .welcome-main{gap:20px;padding:0}
- .welcome-intro h1{font-size:clamp(44px,12vw,62px);margin:12px 0}
- .welcome-intro>p{font-size:13px;line-height:1.75}
- .welcome-intro-rule{margin:15px 0 12px;max-width:220px}
- .welcome-intro-note{gap:10px}
- .welcome-note-index{width:29px;height:29px}
- .welcome-intro-note b{font-size:11px}
- .welcome-intro-note small{font-size:9px}
- .welcome-action-panel{padding:18px 15px;border-radius:16px}
- .welcome-panel-heading{margin-bottom:15px}
- .welcome-panel-heading h2{font-size:18px}
- .welcome-choice{min-height:78px;padding:11px 12px;grid-template-columns:40px minmax(0,1fr) 20px;gap:10px}
- .choice-icon{width:39px;height:39px;border-radius:10px}
- .choice-icon svg{width:20px;height:20px}
- .choice-copy b{font-size:14px}
- .choice-copy>span{font-size:9px}
- .choice-arrow{width:22px;height:22px;font-size:12px}
- .welcome-panel-foot{font-size:7px;letter-spacing:.06em;gap:6px}
- .welcome-footer{align-items:flex-start;flex-direction:column;gap:8px;padding-top:10px}
- .welcome-footer-meta{justify-content:flex-start;gap:8px 12px;font-size:8px}
- .welcome-footer-meta>span:nth-child(2){display:none}
-}
-@media(max-width:380px){
- #welcomeScreen{padding-inline:12px;gap:16px}
- .welcome-top-actions{grid-template-columns:1fr}
- .welcome-clock-card{grid-row:auto;text-align:left;border:0;padding:0}
- .welcome-utility{flex-wrap:wrap}
- .welcome-main{gap:16px}
- .welcome-action-panel{padding:15px 12px}
- .welcome-choice{min-height:72px}
- .welcome-panel-foot span:last-child{display:none}
-}
-@media(prefers-reduced-motion:reduce){
- .welcome-choice,.welcome-util-btn,.welcome-admin,.choice-arrow{transition:none!important}
- .welcome-choice:hover,.welcome-util-btn:hover,.welcome-admin:hover{transform:none!important}
-}
-</style>
 </body>
 </html>
