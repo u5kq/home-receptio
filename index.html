@@ -683,7 +683,8 @@ table{max-width:100%}
 #visitorPage #visitorForm #visitorContinueBtn,#visitorPage #visitorForm #visitorResetBtn{min-height:48px}
 #visitorPage .kiosk-completion{width:min(760px,100%);margin:clamp(14px,3vh,30px) auto}
 /* Confirmation, thanks and login */
-#confirmPage,#thanksPage,#loginPage{min-height:52vh;display:flex;align-items:center;justify-content:center}
+#confirmPage,#thanksPage,#loginPage{min-height:52vh}
+.page.active#confirmPage,.page.active#thanksPage,.page.active#loginPage{display:flex;align-items:center;justify-content:center}
 #confirmPage>.center-state,#thanksPage>.center-state,#loginPage>.center-state{width:min(720px,100%);margin-inline:auto;padding:clamp(18px,3vw,34px);border-radius:22px}
 #confirmPage .confirm-box{margin:18px 0;padding:6px 16px;border-radius:14px}
 #confirmPage .confirm-row{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--border,#e5e9e5)}
