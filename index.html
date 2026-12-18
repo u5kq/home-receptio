@@ -1348,5 +1348,144 @@ textarea.control{min-height:76px}
 @media(prefers-reduced-motion:reduce){#visitorForm *, .kiosk-manual *{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+
+<style id="layout-design-system-v2">
+/* HOME RECEPTION — layout hierarchy and device-specific composition */
+:root{--hr-radius-xl:26px;--hr-radius-lg:18px;--hr-gap:clamp(12px,2vw,24px)}
+.page{width:100%;min-width:0}
+.page>.panel,.page>.admin-top,.page>.stats,.page>.layout{min-width:0}
+.page.active{animation:hrPageIn .22s ease-out both}
+@keyframes hrPageIn{from{opacity:.72;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+/* Welcome: clear split between greeting and the two choices */
+#welcomeScreen{min-width:0}
+.welcome-topbar{gap:18px;align-items:center}
+.welcome-top-actions{min-width:0;gap:12px}
+.welcome-main{width:min(1180px,100%);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,.88fr);gap:clamp(28px,6vw,88px);align-items:center;padding:clamp(30px,6vh,76px) clamp(14px,3vw,36px)}
+.welcome-intro{min-width:0;max-width:560px}
+.welcome-intro h1{font-size:clamp(42px,6vw,76px);line-height:1.06;letter-spacing:-.065em}
+.welcome-intro>p{max-width:40em;line-height:1.9}
+.welcome-action-panel{min-width:0;width:100%;padding:clamp(18px,2.4vw,30px);border-radius:var(--hr-radius-xl)}
+.welcome-actions{display:grid;gap:12px}
+.welcome-choice{width:100%;min-height:104px;display:grid;grid-template-columns:48px minmax(0,1fr) 22px;align-items:center;gap:14px;text-align:left;padding:18px}
+.choice-copy{min-width:0;display:grid;gap:5px}
+.choice-copy b{font-size:clamp(16px,1.5vw,19px)}
+.choice-copy>span{line-height:1.55;overflow-wrap:anywhere}
+.welcome-panel-foot{margin-top:18px}
+.welcome-footer{width:min(1180px,100%);margin-inline:auto}
+/* QR kiosk: camera remains primary, instructions remain secondary */
+body.kiosk-mode .kiosk-head{align-items:center}
+body.kiosk-mode .kiosk-grid{grid-template-columns:minmax(0,1.5fr) minmax(260px,.72fr);align-items:stretch}
+.kiosk-camera-card,.kiosk-side{min-width:0}
+.kiosk-side{display:flex;flex-direction:column;gap:10px}
+.kiosk-step{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.kiosk-step p{line-height:1.55}
+.kiosk-result{margin-top:auto}
+.kiosk-viewfinder{min-height:250px;height:min(48dvh,510px);max-height:none;aspect-ratio:auto}
+.kiosk-camera-footer{gap:10px;flex-wrap:wrap}
+.kiosk-camera-footer #kioskHint{flex:1;min-width:150px}
+/* Manual entry: form fields in a predictable reading order */
+.kiosk-manual[open]{max-width:1120px;margin:20px auto 0;border-radius:var(--hr-radius-lg)}
+.kiosk-manual .layout{max-width:100%}
+.kiosk-manual .layout>.panel:first-child{border-radius:var(--hr-radius-lg)}
+#visitorForm .visitor-progress{margin-bottom:12px}
+#visitorForm .field{align-self:start}
+#visitorForm .field label{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#visitorForm .field label small{margin-left:auto}
+#visitorForm .visitor-field-help{display:block;line-height:1.45;margin-top:5px}
+#visitorForm .purpose-quick{display:flex;gap:7px;flex-wrap:wrap}
+#visitorForm .purpose-quick button{min-height:38px;padding:7px 11px}
+#visitorForm .visitor-privacy-check{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px}
+#visitorForm .visitor-privacy-check input{flex:0 0 auto;margin-top:3px}
+#visitorForm #visitorContinueBtn{min-height:52px}
+#visitorForm #visitorResetBtn{min-height:42px}
+/* Confirmation and completion are focused, centered steps */
+#confirmPage,#thanksPage{width:min(820px,100%);margin-inline:auto}
+#confirmPage>.panel,#thanksPage>.panel{border-radius:var(--hr-radius-xl);padding:clamp(20px,4vw,42px)}
+#confirmPage .confirm-box{max-width:620px;margin:22px auto}
+#confirmPage .confirm-row{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.3fr);gap:16px;align-items:start;padding:13px 4px}
+#confirmPage .confirm-row strong{overflow-wrap:anywhere;text-align:right}
+#confirmPage .form-actions{display:flex;gap:10px;flex-wrap:wrap}
+#confirmPage .form-actions .btn{min-height:48px}
+#thanksPage .state-symbol{margin-inline:auto}
+#thanksPage #finishBtn{min-width:min(280px,100%);min-height:50px;margin-top:12px}
+/* Admin header and action groups should wrap without collisions */
+.admin-top{gap:16px;align-items:center}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.admin-actions .btn{min-height:42px}
+@media(min-width:1200px){
+ .welcome-main{min-height:min(690px,calc(100dvh - 170px))}
+}
+@media(max-width:900px){
+ .welcome-topbar{align-items:flex-start;flex-wrap:wrap}
+ .welcome-top-actions{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+ .welcome-utility{display:flex;justify-content:flex-end;flex-wrap:wrap}
+ .welcome-main{grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);gap:24px;padding-block:28px}
+ .welcome-intro h1{font-size:clamp(38px,6vw,58px)}
+ body.kiosk-mode .kiosk-grid{grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr);gap:14px}
+ .kiosk-viewfinder{height:min(42dvh,390px);min-height:220px}
+ .kiosk-side .kiosk-step{padding:10px}
+}
+@media(max-width:680px){
+ .welcome-topbar{padding:12px 14px}
+ .welcome-top-actions{grid-template-columns:1fr;gap:9px}
+ .welcome-clock-card{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+ .welcome-utility{justify-content:flex-start;gap:6px}
+ .welcome-admin{justify-self:start}
+ .welcome-main{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:28px 14px 24px}
+ .welcome-intro{max-width:none}
+ .welcome-intro h1{font-size:clamp(38px,11vw,54px)}
+ .welcome-intro-rule,.welcome-intro-note{display:none}
+ .welcome-action-panel{padding:17px;border-radius:20px}
+ .welcome-choice{min-height:84px;grid-template-columns:40px minmax(0,1fr) 18px;padding:13px;gap:10px}
+ .welcome-footer{padding:12px 14px}
+ body.kiosk-mode .app{padding:10px 12px 18px}
+ body.kiosk-mode .header{height:auto;min-height:48px}
+ body.kiosk-mode .kiosk-head{display:grid;grid-template-columns:1fr auto;gap:8px;margin:8px 0 14px}
+ body.kiosk-mode .kiosk-head>div:nth-child(2){grid-column:1/-1;grid-row:1}
+ body.kiosk-mode .kiosk-head>#backWelcome{grid-column:1;grid-row:2;justify-self:start}
+ body.kiosk-mode .kiosk-live{grid-column:2;grid-row:2;padding:8px 10px}
+ .kiosk-progress{gap:5px;margin-bottom:12px}
+ .kiosk-progress-step{min-width:0}
+ .kiosk-progress-step small{display:none}
+ .kiosk-instruction{padding:12px;margin-bottom:12px}
+ body.kiosk-mode .kiosk-grid{display:flex;flex-direction:column;gap:12px}
+ .kiosk-camera-card{padding:12px;border-radius:18px}
+ .kiosk-viewfinder{height:clamp(190px,48vw,300px);min-height:190px;border-radius:14px}
+ .kiosk-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .kiosk-side .kiosk-step{padding:10px;gap:8px}
+ .kiosk-side .kiosk-step p{font-size:11px}
+ .kiosk-result,.kiosk-security{grid-column:1/-1}
+ .kiosk-manual[open]{margin-top:14px;padding:12px}
+ .kiosk-manual .manual-flow-head{align-items:flex-start}
+ .kiosk-manual .manual-flow-head .btn{width:100%}
+ #visitorForm{grid-template-columns:minmax(0,1fr);row-gap:0}
+ #visitorForm>.visitor-progress,#visitorForm>.visitor-privacy-check,#visitorForm>#visitorContinueBtn,#visitorForm>#visitorResetBtn{grid-column:1}
+ #visitorForm .field:has(#purpose),#visitorForm .field:has(#memo){grid-column:1}
+ #visitorForm .purpose-quick button{flex:1 1 calc(50% - 7px)}
+ #confirmPage .confirm-row{grid-template-columns:1fr;gap:5px}
+ #confirmPage .confirm-row strong{text-align:left}
+ #confirmPage .form-actions{display:grid;grid-template-columns:1fr;width:100%}
+ .admin-top{align-items:stretch}
+ .admin-actions{justify-content:stretch}
+ .admin-actions .btn{flex:1 1 calc(50% - 8px)}
+}
+@media(max-width:380px){
+ .welcome-util-btn{font-size:10px;padding:7px 8px}
+ .kiosk-side{grid-template-columns:1fr}
+ .kiosk-side .kiosk-step{display:none}
+ .kiosk-result,.kiosk-security{grid-column:1}
+ .kiosk-viewfinder{height:190px}
+}
+@media(max-height:760px) and (min-width:681px){
+ .welcome-main{padding-block:18px}
+ .welcome-intro h1{font-size:clamp(36px,4vw,56px)}
+ .welcome-choice{min-height:82px}
+ .kiosk-viewfinder{height:min(38dvh,330px);min-height:190px}
+ .kiosk-head{margin:6px 0 12px}
+ .kiosk-progress{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+</style>
+
 </body>
 </html>
