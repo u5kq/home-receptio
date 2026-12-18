@@ -550,6 +550,118 @@ body.dark .kiosk-completion-ticket{background:#202c24;border-color:#52725d}
 @media(max-width:560px){.kiosk-completion{min-height:68dvh;border-radius:20px;padding:30px 18px;margin:12px auto}}
 @media(prefers-reduced-motion:reduce){.kiosk-completion{animation:none}}
 </style>
+
+<style id="layout-refinement-v4">
+/* HOME RECEPTION — layout refinement v4: consistent hierarchy, spacing and touch targets */
+:root{
+ --hr-content:1320px;--hr-gutter:clamp(14px,2.4vw,30px);
+ --hr-card-radius:18px;--hr-card-border:rgba(116,132,120,.18);
+ --hr-shadow:0 12px 34px rgba(28,44,34,.055);
+ --hr-control:48px;
+}
+html{scroll-padding-top:18px}
+body{line-height:1.55;text-rendering:optimizeLegibility}
+.app{width:min(var(--hr-content),100%);padding-inline:var(--hr-gutter)}
+.header{min-height:66px;padding-block:10px}
+.header-right{gap:8px}
+.header-right .btn,.header-right .icon-btn{min-height:40px}
+.intro{max-width:var(--hr-content);margin-inline:auto;padding-block:clamp(20px,3vw,36px)}
+.intro h1{letter-spacing:-.035em}
+.nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:9px 0;margin:0 0 22px;border-bottom:1px solid var(--hr-card-border)}
+.nav button{min-height:42px;padding:9px 13px;border-radius:11px;white-space:nowrap}
+.page{width:100%;max-width:var(--hr-content);margin-inline:auto}
+.page-head,.admin-top{align-items:center;margin-bottom:18px}
+.page-head h1,.admin-top h1{letter-spacing:-.025em}
+.panel,.stat,.insight-tile,.ops-card,.workflow-card,.control-hero,.kiosk-url-panel{
+ border:1px solid var(--hr-card-border);border-radius:var(--hr-card-radius);box-shadow:var(--hr-shadow)
+}
+.panel{padding:clamp(15px,2vw,24px);margin-bottom:16px}
+.panel-title{margin-bottom:12px}
+.panel-desc{margin-top:4px}
+.stats{gap:12px;margin-block:14px 20px}
+.stat{padding:16px;min-height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.toolbar{gap:9px;margin-block:12px}
+.toolbar button,.toolbar .btn{min-height:42px}
+button,.btn,.icon-btn,.small-btn{transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+button:active,.btn:active{transform:translateY(1px)}
+button:disabled,.btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+input.control,select.control,textarea.control{border-radius:11px;min-height:var(--hr-control);padding:11px 13px}
+textarea.control{min-height:104px;resize:vertical}
+.field{margin-bottom:14px}
+.field label{display:block;margin-bottom:6px;font-weight:650;letter-spacing:.01em}
+.table-wrap{border:1px solid var(--hr-card-border);background:var(--panel,#fff)}
+table th{font-size:11px;letter-spacing:.04em;font-weight:700}
+table td,table th{padding:12px 13px;vertical-align:middle}
+tbody tr{transition:background-color .16s ease}
+tbody tr:hover{background:rgba(112,139,118,.055)}
+.form-actions,.admin-actions,.qr-batch-actions{display:flex;gap:9px;flex-wrap:wrap}
+.form-actions>* ,.admin-actions>*{min-height:44px}
+.qr-screen-nav,.qr-step-nav{gap:8px;align-items:stretch}
+.qr-screen-nav button,.qr-step-nav button{min-height:44px;border-radius:12px}
+.qr-workflow,.qr-work-area,.qr-management-grid{gap:16px;align-items:start}
+.kiosk-head{max-width:1050px;margin-inline:auto}
+.kiosk-grid,.kiosk-camera-grid{gap:clamp(12px,2vw,20px)}
+.kiosk-camera-card,.kiosk-manual,.kiosk-completion{border-radius:20px}
+.kiosk-viewfinder{border-radius:16px;overflow:hidden}
+.kiosk-progress{max-width:100%}
+.kiosk-manual[open]{box-shadow:var(--hr-shadow);border:1px solid var(--hr-card-border)}
+#visitorForm .field .control{min-height:var(--hr-control)}
+#visitorContinueBtn,#confirmSend{min-height:50px;font-weight:700;letter-spacing:.02em}
+#confirmPage .confirm-box,#thanksPage .center-state{width:min(680px,100%);margin-inline:auto}
+.footer{gap:12px;padding-block:18px;margin-top:26px}
+body.dark .panel,body.dark .stat,body.dark .insight-tile,body.dark .ops-card,body.dark .workflow-card,
+body.dark .control-hero,body.dark .kiosk-url-panel{border-color:rgba(190,210,195,.14);box-shadow:0 12px 34px rgba(0,0,0,.14)}
+body.dark .table-wrap{border-color:rgba(190,210,195,.16)}
+body.dark tbody tr:hover{background:rgba(180,210,185,.06)}
+@media(min-width:1100px){
+ .page-head,.admin-top{margin-bottom:22px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .admin-insights,.ops-grid{gap:14px}
+}
+@media(max-width:900px){
+ .app{padding-inline:16px}
+ .header{align-items:flex-start}
+ .header-right{justify-content:flex-end}
+ .nav{position:relative;top:auto;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .page-head,.admin-top{align-items:flex-start}
+}
+@media(max-width:600px){
+ :root{--hr-gutter:12px;--hr-control:46px}
+ .app{padding-inline:12px}
+ .header{gap:10px;flex-direction:column}
+ .header-right{width:100%;justify-content:flex-start;gap:7px}
+ .header-right .btn{flex:1 1 auto;font-size:12px;padding:9px 10px}
+ .intro{padding-block:18px}
+ .nav{margin-bottom:15px}
+ .nav button{min-height:40px;padding:8px 11px}
+ .page{padding-bottom:22px}
+ .panel{padding:14px;margin-bottom:12px;border-radius:15px}
+ .stats{gap:9px}
+ .stat{padding:12px;min-height:88px}
+ .toolbar>*{flex:1 1 100%}
+ .toolbar>.control{flex-basis:100%}
+ .form-actions>* ,.admin-actions>*{flex:1 1 100%;width:100%}
+ .table-wrap{border-radius:12px}
+ table{min-width:620px}
+ #visitorForm{column-gap:9px}
+ #visitorForm .field{margin-bottom:9px}
+ #visitorContinueBtn,#confirmSend{width:100%;min-height:50px}
+ .footer{font-size:10px}
+}
+@media(max-width:390px){
+ .header-right .btn{font-size:11px;padding-inline:8px}
+ .stats{gap:7px}
+ .stat{padding:10px}
+ #visitorForm{grid-template-columns:minmax(0,1fr)}
+ #visitorForm>.field,#visitorForm>.visitor-progress,#visitorForm>.visitor-privacy-check,
+ #visitorForm>#visitorContinueBtn,#visitorForm>#visitorResetBtn{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){
+ button,.btn,.icon-btn,.small-btn,tbody tr{transition:none!important}
+}
+</style>
+
 </head>
 <body>
 <main class="app">
