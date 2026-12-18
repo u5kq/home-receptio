@@ -863,7 +863,7 @@ table{max-width:100%}
 <nav class="kiosk-progress" aria-label="QR受付の進行状況"><div class="kiosk-progress-step active" data-kiosk-step="scan"><span>01</span><b>読み取り</b><small>QRをかざす</small></div><div class="kiosk-progress-line"></div><div class="kiosk-progress-step" data-kiosk-step="verify"><span>02</span><b>認証確認</b><small>登録情報を照合</small></div><div class="kiosk-progress-line"></div><div class="kiosk-progress-step" data-kiosk-step="done"><span>03</span><b>受付完了</b><small>ご案内</small></div></nav>
 <div class="kiosk-instruction" id="kioskInstruction"><span class="kiosk-instruction-icon">▦</span><div><b>お手元のPERSONAL QRコードをかざしてください</b><small>カメラがQRコードを自動で読み取ります。</small></div></div>
 <div class="kiosk-completion" id="kioskCompletion" hidden aria-live="polite" role="status"></div>
-<div class="kiosk-grid">
+<div class="kiosk-grid" id="kioskGrid">
 <div class="kiosk-camera-card">
 <div class="kiosk-camera-top"><div><span class="kiosk-label">QR SCANNER</span><strong>QRコードを読み取ります</strong></div><span class="kiosk-camera-indicator" id="kioskCameraIndicator">● 待機中</span></div>
 <div class="kiosk-viewfinder" id="kioskViewfinder"><video id="kioskVideo" autoplay playsinline muted></video><canvas id="kioskCanvas" hidden></canvas><div class="kiosk-camera-placeholder" id="kioskCameraPlaceholder"><div class="kiosk-camera-icon">▦</div><b>カメラを準備しています</b><span>カメラへのアクセスを許可してください。</span></div><div class="kiosk-scan-frame"><i></i><i></i><i></i><i></i></div><div class="kiosk-scan-line"></div></div>
