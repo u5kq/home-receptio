@@ -531,7 +531,26 @@ body.kiosk-mode.dark .kiosk-manual .visitor-progress i{background:#f4f4f4}
 @media(max-width:760px){.kiosk-manual>.layout{grid-template-columns:1fr}.kiosk-manual .panel:nth-child(2){position:static}.manual-flow-head{gap:10px}.manual-flow-head .flow-back{width:100%}}
 @media(max-width:560px){.kiosk-manual{margin:12px auto 24px;padding:14px;border-radius:18px}.kiosk-manual>summary{font-size:12px}.kiosk-manual .panel{padding:16px}.kiosk-manual .field{margin-bottom:18px}.kiosk-manual .control{min-height:52px}.kiosk-manual .visitor-inline{flex-direction:column;align-items:stretch}.kiosk-manual .visitor-inline .btn{width:100%}.kiosk-manual .purpose-quick button{flex:1 1 calc(50% - 8px);min-height:44px}.kiosk-manual #visitorContinueBtn,.kiosk-manual #visitorResetBtn{width:100%}}
 @media(prefers-reduced-motion:reduce){.kiosk-manual *{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
+</style><style id="kiosk-completion-screen">
+.kiosk-completion{min-height:min(68dvh,680px);margin:clamp(18px,4vw,42px) auto;padding:clamp(28px,6vw,64px) 22px;max-width:760px;border:1px solid #cfe2d5;border-radius:28px;background:linear-gradient(145deg,#f4fbf6,#e9f5ed);color:#14251a;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 24px 70px #183b2410;animation:kioskDoneIn .35s ease both}
+.kiosk-completion[hidden]{display:none!important}
+.kiosk-completion-mark{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#1f7547;color:#fff;font-size:42px;margin-bottom:22px;box-shadow:0 0 0 12px #1f754714}
+.kiosk-completion h2{font-size:clamp(28px,5vw,44px);letter-spacing:-.05em;margin:12px 0}
+.kiosk-completion-name{font-size:clamp(18px,3vw,24px);font-weight:800;margin:8px 0}
+.kiosk-completion-detail{font-size:14px;color:#607366;margin:0 0 12px}
+.kiosk-completion-ticket{display:grid;gap:7px;margin:14px auto 18px;padding:16px 34px;border:1px dashed #9bb9a5;border-radius:15px;background:#fff;min-width:min(260px,90%)}
+.kiosk-completion-ticket span{font-size:10px;letter-spacing:.16em;color:#6c8172;font-weight:800}
+.kiosk-completion-ticket strong{font-size:clamp(32px,7vw,48px);letter-spacing:.05em}
+.kiosk-completion-foot{font-size:11px;color:#718477;margin:10px 0 18px}
+.kiosk-completion-return{min-width:min(280px,100%);min-height:54px}
+@keyframes kioskDoneIn{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
+body.dark .kiosk-completion{background:linear-gradient(145deg,#1d3025,#17251c);border-color:#365744;color:#f2f7f3}
+body.dark .kiosk-completion-detail,body.dark .kiosk-completion-foot{color:#b0c3b5}
+body.dark .kiosk-completion-ticket{background:#202c24;border-color:#52725d}
+@media(max-width:560px){.kiosk-completion{min-height:68dvh;border-radius:20px;padding:30px 18px;margin:12px auto}}
+@media(prefers-reduced-motion:reduce){.kiosk-completion{animation:none}}
+</style>
+</head>
 <body>
 <main class="app">
 <header class="header">
@@ -586,6 +605,7 @@ body.kiosk-mode.dark .kiosk-manual .visitor-progress i{background:#f4f4f4}
 <div class="kiosk-head"><button class="btn" id="backWelcome" type="button">← 受付トップへ戻る</button><div><div class="eyebrow">WELCOME / SMART CHECK-IN</div><h1>QRコード認証</h1><p>画面の案内に沿って、かんたんに受付できます。</p></div><div class="kiosk-live"><i></i><span id="kioskCameraState">CAMERA STARTING</span></div></div>
 <nav class="kiosk-progress" aria-label="QR受付の進行状況"><div class="kiosk-progress-step active" data-kiosk-step="scan"><span>01</span><b>読み取り</b><small>QRをかざす</small></div><div class="kiosk-progress-line"></div><div class="kiosk-progress-step" data-kiosk-step="verify"><span>02</span><b>認証確認</b><small>登録情報を照合</small></div><div class="kiosk-progress-line"></div><div class="kiosk-progress-step" data-kiosk-step="done"><span>03</span><b>受付完了</b><small>ご案内</small></div></nav>
 <div class="kiosk-instruction" id="kioskInstruction"><span class="kiosk-instruction-icon">▦</span><div><b>お手元のPERSONAL QRコードをかざしてください</b><small>カメラがQRコードを自動で読み取ります。</small></div></div>
+<div class="kiosk-completion" id="kioskCompletion" hidden aria-live="polite" role="status"></div>
 <div class="kiosk-grid">
 <div class="kiosk-camera-card">
 <div class="kiosk-camera-top"><div><span class="kiosk-label">QR SCANNER</span><strong>QRコードを読み取ります</strong></div><span class="kiosk-camera-indicator" id="kioskCameraIndicator">● 待機中</span></div>
@@ -969,11 +989,46 @@ const settingsHeaderBack=document.createElement('button');settingsHeaderBack.typ
 
 let kioskStream=null,kioskFrame=null,kioskDetector=null,kioskLastToken='',kioskLastSeen=0,kioskBusy=false,kioskDetectPending=false;
 function setKioskStep(step,message,type=''){const order=['scan','verify','done'];const idx=order.indexOf(step);document.querySelectorAll('[data-kiosk-step]').forEach(el=>{const n=order.indexOf(el.dataset.kioskStep);el.classList.toggle('active',n===idx);el.classList.toggle('complete',n<idx)});const box=$('kioskInstruction');if(box){box.className='kiosk-instruction'+(type?' is-'+type:'');box.querySelector('b').textContent=message||({scan:'お手元のPERSONAL QRコードをかざしてください',verify:'QRコードを確認しています',done:'受付が完了しました'}[step]);box.querySelector('small').textContent=step==='scan'?'カメラがQRコードを自動で読み取ります。':step==='verify'?'登録状態と有効期限を照合しています。':'ご来訪ありがとうございます。画面の案内をご確認ください。';box.querySelector('.kiosk-instruction-icon').textContent=step==='done'?'✓':step==='verify'?'…':'▦'}}
+let kioskCompletionTimer=null;
+function resetKioskCompletion(){if(kioskCompletionTimer){clearTimeout(kioskCompletionTimer);kioskCompletionTimer=null}const done=$('kioskCompletion');if(done)done.hidden=true;$('kioskGrid').hidden=false;document.querySelector('.kiosk-progress').hidden=false;$('kioskInstruction').hidden=false;kioskBusy=false;kioskLastToken='';setKioskStep('scan');$('kioskHint').textContent='QRコードを枠内に合わせてください。'}
+function showKioskCompletion(name,ticket,detail,allowPrint=false){const done=$('kioskCompletion');if(!done)return;done.innerHTML='<div class="kiosk-completion-mark">✓</div><div class="eyebrow">CHECK-IN COMPLETED</div><h2>受付が完了しました</h2><p class="kiosk-completion-name">'+escapeHTML(name)+' さん</p><p class="kiosk-completion-detail">'+escapeHTML(detail||'ご来訪ありがとうございます。')+'</p>'+(ticket?'<div class="kiosk-completion-ticket"><span>受付番号</span><strong>'+escapeHTML(ticket)+'</strong></div>':'')+(allowPrint&&ticket&&prefers().ticketMode==='print'?'<button class="btn" id="kioskCompletionPrint" type="button">受付票を印刷</button>':'')+'<p class="kiosk-completion-foot">まもなく次の受付画面に戻ります。</p><button class="btn primary kiosk-completion-return" id="kioskCompletionReturn" type="button">受付画面へ戻る</button>';done.hidden=false;$('kioskGrid').hidden=true;document.querySelector('.kiosk-progress').hidden=true;$('kioskInstruction').hidden=true;setKioskStep('done','受付が完了しました','success');if(allowPrint&&ticket&&prefers().ticketMode==='print')$('kioskCompletionPrint').onclick=()=>printTicket(ticket,name);$('kioskCompletionReturn').onclick=resetKioskCompletion;if(kioskCompletionTimer)clearTimeout(kioskCompletionTimer);kioskCompletionTimer=setTimeout(resetKioskCompletion,6500);if(navigator.vibrate)navigator.vibrate(80)}
+
 function setKioskState(state,message){const live=$('kioskCameraState'),indicator=$('kioskCameraIndicator'),placeholder=$('kioskCameraPlaceholder');if(!live)return;live.textContent=state==='live'?'CAMERA LIVE':state==='error'?'CAMERA ERROR':'CAMERA STARTING';$('kioskCameraState').parentElement.classList.toggle('is-live',state==='live');indicator.textContent=state==='live'?'● カメラ稼働中':state==='error'?'● 接続エラー':'● 起動中';placeholder.style.display=state==='live'?'none':'flex';if(message)$('kioskHint').textContent=message}
 async function startKioskCamera(){if(kioskStream||!$('visitorPage').classList.contains('active'))return;if(!navigator.mediaDevices?.getUserMedia){setKioskState('error','このブラウザーではカメラを利用できません。');return}try{kioskStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:prefers().scanFacing||'environment'},width:{ideal:1280},height:{ideal:720}}});$('kioskVideo').srcObject=kioskStream;await $('kioskVideo').play();setKioskState('live','カメラは受付画面を開いている間、継続して読み取りを行います。');if('BarcodeDetector'in window){try{kioskDetector=new BarcodeDetector({formats:['qr_code']})}catch{kioskDetector=null}}scanKioskFrame()}catch(err){if(kioskStream)kioskStream.getTracks().forEach(t=>t.stop());kioskStream=null;$('kioskVideo').srcObject=null;setKioskState('error',err.name==='NotAllowedError'?'カメラの使用が許可されていません。ブラウザー設定でカメラを許可してください。':'カメラを起動できません。HTTPS接続とカメラ設定をご確認ください。')}}
 function scanKioskFrame(){if(!kioskStream||!$('visitorPage').classList.contains('active'))return;const video=$('kioskVideo');if(video.readyState>=2){if(kioskDetector){if(!kioskDetectPending){kioskDetectPending=true;kioskDetector.detect(video).then(codes=>{if(codes.length)processKioskToken(codes[0].rawValue);else rearmKioskScan()}).catch(()=>{kioskDetector=null;$('kioskHint').textContent='QR読み取り方式を切り替えています。';rearmKioskScan()}).finally(()=>{kioskDetectPending=false})}}else if(window.jsQR){const canvas=$('kioskCanvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});canvas.width=Math.min(video.videoWidth,960);canvas.height=Math.round(canvas.width*video.videoHeight/video.videoWidth);ctx.drawImage(video,0,0,canvas.width,canvas.height);const data=ctx.getImageData(0,0,canvas.width,canvas.height);const result=jsQR(data.data,data.width,data.height,{inversionAttempts:'dontInvert'});if(result)processKioskToken(result.data);else rearmKioskScan()}else{$('kioskHint').textContent='この環境のQR読み取りに対応していません。手動受付をご利用ください。'}}kioskFrame=requestAnimationFrame(scanKioskFrame)}
 function rearmKioskScan(){if(Date.now()-kioskLastSeen>1300){kioskLastToken='';kioskBusy=false}}
-function processKioskToken(token){const now=Date.now();kioskLastSeen=now;if(kioskBusy||token===kioskLastToken)return;kioskBusy=true;kioskLastToken=token;setKioskStep('verify');const cleanToken=String(token).trim(),box=$('kioskResult');if(/^\d{5}$/.test(cleanToken)){const plans=ensureScheduleCodes(),plan=plans.find(x=>String(x.code)===cleanToken);if(!plan||plan.status!=='予定'){setKioskStep('scan','認証できませんでした。QRコードをご確認ください。','error');box.className='kiosk-result is-error';box.innerHTML='<span class="kiosk-result-icon">!</span><div><b>有効な来訪予定が見つかりません</b><p>5桁コードをご確認のうえ、担当者へお問い合わせください。</p></div>';setTimeout(()=>{kioskBusy=false;setKioskStep('scan')},1800);return}const records=readData(),at=new Date().toISOString(),record={id:Date.now(),name:plan.name,purpose:plan.purpose||'事前登録',memo:'事前登録 / 担当者：'+(plan.host||'未指定')+(plan.note?' / '+plan.note:''),ticketNo:issueTicket(),at,status:'未対応',presenceStatus:'在館中',presenceEvents:[{type:'入館（来訪予定QR）',at}]};records.unshift(record);writeData(records);plan.status='受付済み';plan.recordId=record.id;plan.checkedInAt=at;writeOps(SCHEDULE_KEY,plans);setKioskStep('done','受付が完了しました','success');box.className='kiosk-result is-success';box.innerHTML='<span class="kiosk-result-icon">✓</span><div><b>'+escapeHTML(plan.name)+' さん、受付が完了しました</b><p>来訪予定を確認しました。'+(record.ticketNo?'受付番号：'+escapeHTML(record.ticketNo):'担当者へお声がけください。')+'</p></div>';if(navigator.vibrate)navigator.vibrate(80);setTimeout(()=>{if(box.classList.contains('is-success')){box.className='kiosk-result';box.innerHTML=''}kioskBusy=false;kioskLastToken='';setKioskStep('scan')},5000);return}const p=readQrPeople().find(x=>x.token===cleanToken);if(!p){box.className='kiosk-result is-error';box.innerHTML='<span class="kiosk-result-icon">!</span><div><b>登録されていないQRコードです</b><p>管理者に確認するか、別のQRコードをお試しください。</p></div>';setTimeout(()=>{kioskBusy=false},1800);return}if(!qrValid(p)){box.className='kiosk-result is-error';box.innerHTML='<span class="kiosk-result-icon">!</span><div><b>'+(p.status==='stopped'?'このQRコードは停止されています':'QRコードの有効期限が切れています')+'</b><p>管理者にお問い合わせください。</p></div>';setTimeout(()=>{kioskBusy=false},1800);return}const ticket=issueTicket();const records=readData();records.unshift({id:Date.now(),name:p.name,purpose:p.purpose||'QR受付',memo:'PERSONAL QR（テスト受付）',ticketNo:ticket,at:new Date().toISOString(),status:'未対応',presenceStatus:'在館中',presenceEvents:[{type:'入館',at:new Date().toISOString()}]});writeData(records);box.className='kiosk-result is-success';box.innerHTML='<span class="kiosk-result-icon">✓</span><div><b>'+escapeHTML(p.name)+' さん、受付が完了しました</b><p>ご来訪ありがとうございます。'+(ticket?'受付番号：'+escapeHTML(ticket):'担当者へお声がけください。')+'</p>'+(ticket&&prefers().ticketMode==='print'?'<button class="small-btn" id="kioskPrintTicket" type="button">受付票を印刷</button>':'')+'</div>';if(ticket&&prefers().ticketMode==='print')$('kioskPrintTicket').onclick=()=>printTicket(ticket,p.name);if(navigator.vibrate)navigator.vibrate(80);setTimeout(()=>{if(box.classList.contains('is-success')){box.className='kiosk-result';box.innerHTML='<span class="kiosk-result-icon">◎</span><div><b>次のQRコードをお待ちしています</b><p>続けて次の方のQRコードをかざしてください。</p></div>'}},4500)}
+function processKioskToken(token){
+ const now=Date.now();kioskLastSeen=now;
+ if(kioskBusy||token===kioskLastToken)return;
+ kioskBusy=true;kioskLastToken=token;setKioskStep('verify');
+ const cleanToken=String(token).trim();
+ if(/^\d{5}$/.test(cleanToken)){
+  const plans=ensureScheduleCodes(),plan=plans.find(x=>String(x.code)===cleanToken);
+  if(!plan||plan.status!=='予定'){
+   const box=$('kioskResult');box.className='kiosk-result is-error';box.innerHTML='<span class="kiosk-result-icon">!</span><div><b>有効な来訪予定が見つかりません</b><p>5桁コードをご確認のうえ、担当者へお問い合わせください。</p></div>';
+   setKioskStep('scan','認証できませんでした。QRコードをご確認ください。','error');
+   setTimeout(()=>{kioskBusy=false;kioskLastToken='';setKioskStep('scan')},1800);return;
+  }
+  const records=readData(),at=new Date().toISOString(),record={id:Date.now(),name:plan.name,purpose:plan.purpose||'事前登録',memo:'事前登録 / 担当者：'+(plan.host||'未指定')+(plan.note?' / '+plan.note:''),ticketNo:issueTicket(),at,status:'未対応',presenceStatus:'在館中',presenceEvents:[{type:'入館（来訪予定QR）',at}]};
+  records.unshift(record);writeData(records);plan.status='受付済み';plan.recordId=record.id;plan.checkedInAt=at;writeOps(SCHEDULE_KEY,plans);
+  showKioskCompletion(plan.name,record.ticketNo,'来訪予定を確認しました。',false);return;
+ }
+ const p=readQrPeople().find(x=>x.token===cleanToken);
+ if(!p){
+  const box=$('kioskResult');box.className='kiosk-result is-error';box.innerHTML='<span class="kiosk-result-icon">!</span><div><b>登録されていないQRコードです</b><p>管理者に確認するか、別のQRコードをお試しください。</p></div>';
+  setKioskStep('scan','認証できませんでした。登録済みQRをご確認ください。','error');
+  setTimeout(()=>{kioskBusy=false;kioskLastToken='';setKioskStep('scan')},1800);return;
+ }
+ if(!qrValid(p)){
+  const box=$('kioskResult');box.className='kiosk-result is-error';box.innerHTML='<span class="kiosk-result-icon">!</span><div><b>'+(p.status==='stopped'?'このQRコードは停止されています':'QRコードの有効期限が切れています')+'</b><p>管理者にお問い合わせください。</p></div>';
+  setKioskStep('scan','このQRコードは利用できません。','error');
+  setTimeout(()=>{kioskBusy=false;kioskLastToken='';setKioskStep('scan')},1800);return;
+ }
+ const ticket=issueTicket(),at=new Date().toISOString(),records=readData();
+ records.unshift({id:Date.now(),name:p.name,purpose:p.purpose||'QR受付',memo:'PERSONAL QR（テスト受付）',ticketNo:ticket,at,status:'未対応',presenceStatus:'在館中',presenceEvents:[{type:'入館',at}]});
+ writeData(records);
+ showKioskCompletion(p.name,ticket,'ご来訪ありがとうございます。',true);
+}
 function stopKioskCamera(){if(kioskFrame)cancelAnimationFrame(kioskFrame);kioskFrame=null;if(kioskStream)kioskStream.getTracks().forEach(t=>t.stop());kioskStream=null;kioskDetector=null;kioskBusy=false;kioskDetectPending=false;kioskLastToken='';const video=$('kioskVideo');if(video){video.pause();video.srcObject=null}if($('kioskCameraState'))setKioskState('idle','カメラは停止しています。')}
 $('kioskCameraRetry').onclick=startKioskCamera;
 
