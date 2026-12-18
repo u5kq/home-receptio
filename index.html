@@ -487,6 +487,50 @@ body.display-only-mode .display-workspace{max-width:1500px}
 @media(prefers-reduced-motion:reduce){.qr-work-screen{animation:none}.qr-step-button{transition:none}}
 </style><style id="kiosk-qr-flow-refinement">
 .kiosk-progress{display:flex;align-items:center;gap:clamp(7px,2vw,18px);max-width:850px;margin:4px auto 20px;padding:14px 18px;border:1px solid #e4e7eb;border-radius:18px;background:#fff}.kiosk-progress-step{display:grid;grid-template-columns:34px 1fr;grid-template-rows:auto auto;align-items:center;gap:1px 9px;min-width:0;opacity:.48;transition:opacity .2s}.kiosk-progress-step>span{grid-row:1/3;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#edf0f3;color:#515b66;font-size:11px;font-weight:900}.kiosk-progress-step b{font-size:12px;color:#202833}.kiosk-progress-step small{font-size:10px;color:#7a8490;white-space:nowrap}.kiosk-progress-step.active,.kiosk-progress-step.complete{opacity:1}.kiosk-progress-step.active>span,.kiosk-progress-step.complete>span{background:#17212d;color:#fff}.kiosk-progress-line{height:1px;flex:1;min-width:10px;background:#e1e5e9}.kiosk-instruction{display:flex;align-items:center;gap:13px;max-width:850px;margin:0 auto 18px;padding:13px 16px;border:1px solid #e3e7eb;border-radius:14px;background:#f8fafb;color:#1c2631}.kiosk-instruction-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#e9edf1;font-size:21px}.kiosk-instruction>div{display:grid;gap:3px}.kiosk-instruction b{font-size:13px}.kiosk-instruction small{font-size:11px;color:#727d89}.kiosk-instruction.is-success{background:#eff8f1;border-color:#cfe5d4}.kiosk-instruction.is-error{background:#fff5f2;border-color:#f0d6ce}body.kiosk-mode.dark .kiosk-progress{background:#1b1d21;border-color:#34373d}body.kiosk-mode.dark .kiosk-progress-step b,body.kiosk-mode.dark .kiosk-instruction{color:#f4f4f4}body.kiosk-mode.dark .kiosk-progress-line{background:#41454c}body.kiosk-mode.dark .kiosk-instruction{background:#1b1d21;border-color:#34373d}@media(max-width:560px){.kiosk-progress{gap:5px;padding:11px 9px}.kiosk-progress-step{grid-template-columns:28px 1fr;gap:1px 6px}.kiosk-progress-step>span{width:27px;height:27px;font-size:10px}.kiosk-progress-step b{font-size:10px}.kiosk-progress-step small{font-size:9px}.kiosk-instruction{padding:11px}.kiosk-instruction b{font-size:12px}}@media(prefers-reduced-motion:reduce){.kiosk-progress-step{transition:none}}
+</style><style id="manual-reception-polish">
+/* Manual check-in: focused, calm and touch-friendly */
+.kiosk-manual{width:100%;max-width:1120px;margin:22px auto 36px;padding:clamp(16px,3vw,30px);border:1px solid #dfe3e8;border-radius:24px;background:var(--paper,#fff);color:var(--ink,#15191f);box-shadow:0 16px 44px #1018280b}
+.kiosk-manual>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 2px;font-size:13px;font-weight:800}
+.kiosk-manual>summary::-webkit-details-marker{display:none}
+.kiosk-manual>summary:before{content:"＋";display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#f0f1f2;color:#17191c;font-size:18px}
+.kiosk-manual[open]>summary:before{content:"−"}
+.kiosk-manual[open]>summary{border-bottom:1px solid var(--line,#e5e5e2);padding-bottom:14px;margin-bottom:22px}
+.manual-flow-head{align-items:center;margin-bottom:18px}
+.manual-flow-head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.045em}
+.manual-flow-head:before{content:"OPTION 02  /  MANUAL CHECK-IN";display:block;flex-basis:100%;font-size:10px;letter-spacing:.18em;font-weight:850;color:#858b94}
+.manual-flow-head{display:flex;flex-wrap:wrap}
+.kiosk-manual>.layout{grid-template-columns:minmax(0,1.35fr) minmax(240px,.65fr);gap:18px;align-items:start}
+.kiosk-manual .panel{border-radius:18px;padding:clamp(17px,2.5vw,26px);border-color:var(--line,#e5e5e2);background:var(--paper,#fff)}
+.kiosk-manual .panel-title{font-size:17px;letter-spacing:-.025em}
+.kiosk-manual .panel-desc{font-size:12px;margin-bottom:22px}
+.kiosk-manual .field{margin-bottom:21px}
+.kiosk-manual .control{min-height:54px;border-radius:13px;font-size:15px}
+.kiosk-manual .control.textarea{min-height:116px}
+.kiosk-manual .field label{font-size:13px;margin-bottom:9px}
+.kiosk-manual .required{padding:3px 7px;border-radius:5px;background:#f1f2f3;font-size:9px}
+.kiosk-manual .visitor-progress{padding:12px 14px;margin:0 0 22px;border-radius:12px;background:#f6f7f8;font-weight:750}
+.kiosk-manual .visitor-progress>div{height:7px;background:#e1e4e8}
+.kiosk-manual .visitor-progress i{background:#222}
+.kiosk-manual .purpose-quick{gap:8px}
+.kiosk-manual .purpose-quick button{min-height:40px;padding:9px 14px;font-size:12px}
+.kiosk-manual .visitor-inline{align-items:center}
+.kiosk-manual .visitor-inline .btn{min-height:50px;padding:12px 18px}
+.kiosk-manual .visitor-privacy-check{padding:15px;margin:20px 0;border-radius:13px;background:#f8f9fa}
+.kiosk-manual #visitorContinueBtn{min-height:56px;font-size:14px;margin-top:4px}
+.kiosk-manual #visitorResetBtn{min-height:46px;margin-top:9px}
+.kiosk-manual .panel>.note{padding:16px;border-radius:13px;font-size:12px}
+.kiosk-manual .panel:nth-child(2){position:sticky;top:16px}
+.kiosk-manual .panel:nth-child(2):before{content:"GUIDE";display:block;font-size:10px;letter-spacing:.18em;font-weight:850;color:#858b94;margin-bottom:10px}
+.kiosk-manual .panel:nth-child(2) .panel-desc{line-height:1.8}
+.kiosk-manual .panel:nth-child(2) .note{margin-top:14px}
+.kiosk-manual .flow-back{min-height:46px!important}
+body.kiosk-mode.dark .kiosk-manual .panel{background:#1b1d21;color:#f4f4f4;border-color:#34373d}
+body.kiosk-mode.dark .kiosk-manual .visitor-progress,body.kiosk-mode.dark .kiosk-manual .visitor-privacy-check{background:#25282d}
+body.kiosk-mode.dark .kiosk-manual .visitor-progress>div{background:#3a3e45}
+body.kiosk-mode.dark .kiosk-manual .visitor-progress i{background:#f4f4f4}
+@media(max-width:760px){.kiosk-manual>.layout{grid-template-columns:1fr}.kiosk-manual .panel:nth-child(2){position:static}.manual-flow-head{gap:10px}.manual-flow-head .flow-back{width:100%}}
+@media(max-width:560px){.kiosk-manual{margin:12px auto 24px;padding:14px;border-radius:18px}.kiosk-manual>summary{font-size:12px}.kiosk-manual .panel{padding:16px}.kiosk-manual .field{margin-bottom:18px}.kiosk-manual .control{min-height:52px}.kiosk-manual .visitor-inline{flex-direction:column;align-items:stretch}.kiosk-manual .visitor-inline .btn{width:100%}.kiosk-manual .purpose-quick button{flex:1 1 calc(50% - 8px);min-height:44px}.kiosk-manual #visitorContinueBtn,.kiosk-manual #visitorResetBtn{width:100%}}
+@media(prefers-reduced-motion:reduce){.kiosk-manual *{scroll-behavior:auto!important;transition:none!important}}
 </style></head>
 <body>
 <main class="app">
